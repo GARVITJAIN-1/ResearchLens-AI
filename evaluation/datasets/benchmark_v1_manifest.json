@@ -1,0 +1,31 @@
+{
+  "benchmark_file": "evaluation/datasets/benchmark_v1.json",
+  "benchmark_version": "1.0.0",
+  "dataset_name": "researchlens-v1-reviewed-draft",
+  "created_at_utc": "2026-12-17T15:47:59.264371Z",
+  "sha256": "E444EEFBE12B86D18EEAF3F486991CA50BA148B7DF3A3170B32F5B555A2A59F7",
+  "source_reviewed_draft_file": "evaluation/datasets/benchmark_v1_reviewed_draft.json",
+  "source_reviewed_draft_sha256": "E444EEFBE12B86D18EEAF3F486991CA50BA148B7DF3A3170B32F5B555A2A59F7",
+  "total_questions": 40,
+  "unique_question_ids": 40,
+  "answerable_questions": 35,
+  "unanswerable_questions": 5,
+  "status_counts": {
+    "APPROVED": 40,
+    "UNREVIEWED": 0,
+    "REJECTED": 0
+  },
+  "validation_results": {
+    "pydantic_valid": true,
+    "manager_load_valid": true,
+    "corpus_snapshot_validation": {
+      "valid": true,
+      "documents_checked": 5,
+      "chunks_checked": 181,
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": []
+    }
+  }
+}

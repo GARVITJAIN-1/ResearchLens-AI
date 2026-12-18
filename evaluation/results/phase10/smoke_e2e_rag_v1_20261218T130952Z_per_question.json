@@ -1,0 +1,1230 @@
+{
+  "experiment_name": "phase10_e2e_rag_evaluation",
+  "dataset_name": "researchlens-v1-reviewed-draft",
+  "dataset_version": "1.0.0",
+  "benchmark_path": "evaluation/datasets/benchmark_v1.json",
+  "benchmark_sha256_before": "E444EEFBE12B86D18EEAF3F486991CA50BA148B7DF3A3170B32F5B555A2A59F7",
+  "benchmark_sha256_after": "E444EEFBE12B86D18EEAF3F486991CA50BA148B7DF3A3170B32F5B555A2A59F7",
+  "started_at_utc": "2026-12-18T13:09:22.174861+00:00",
+  "completed_at_utc": "2026-12-18T13:09:52.648571+00:00",
+  "run_config": {
+    "retrieval_strategy": "hybrid",
+    "top_k": 10,
+    "scope_mode": "corpus_all_eligible_documents",
+    "question_count_requested": 3,
+    "question_ids_filter": [
+      "rl-001",
+      "rl-035",
+      "rl-036"
+    ],
+    "max_questions": null,
+    "max_total_tokens_budget": null,
+    "retry_failed_from": null
+  },
+  "per_question_results": [
+    {
+      "question_id": "rl-001",
+      "question": "What five functional process modules organize the physics-informed hydroelectric power plant digital twin in Erkek & Irmak (2026)?",
+      "question_category": "factual",
+      "difficulty": "easy",
+      "is_unanswerable": false,
+      "expected_answer": "It is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder.",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "de19211e-1a9b-4496-b2ed-8bdba14f824c",
+        "94c1a06f-d99e-45d0-89af-b79ba6bf37f4"
+      ],
+      "relevant_page_numbers": [
+        8
+      ],
+      "document_scope_mode": "corpus_all_eligible_documents",
+      "judge_assessment": null,
+      "status": "SUCCEEDED",
+      "abstained": false,
+      "grounded": true,
+      "generated_answer": {
+        "abstained": false,
+        "abstention_reason": null,
+        "grounded": true,
+        "answer_sections": {
+          "direct_evidence": [
+            {
+              "statement": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder.",
+              "citation_ids": [
+                "C1",
+                "C2"
+              ]
+            }
+          ],
+          "explanation": "In the study by Erkek & Irmak (2026), the physics-informed hydroelectric power plant digital twin is structured around five functional process modules: the reservoir pool, generator, turbine, transformer, and line feeder [C1, C2, C5].",
+          "conflicts_or_gaps": null
+        },
+        "citations": [
+          {
+            "citation_id": "C1",
+            "chunk_id": "94c1a06f-d99e-45d0-89af-b79ba6bf37f4",
+            "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+            "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+            "original_filename": "s10207-026-01274-6.pdf",
+            "authors": [
+              "Ismail Erkek"
+            ],
+            "publication_year": 2026,
+            "page_number": 8,
+            "section_name": "Abstract",
+            "chunk_index": 15,
+            "excerpt": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder. Within each module, raw input measurements are converted into derived hydraulic, mechanical, or electrical state indicators that collectively describe the nominal operating condition of the plant.",
+            "retrieval_sources": [
+              "dense",
+              "bm25"
+            ],
+            "dense_score": 0.7463405,
+            "bm25_score": 25.21629417052241,
+            "rrf_score": 0.032266458495966696,
+            "verified": true
+          },
+          {
+            "citation_id": "C2",
+            "chunk_id": "de19211e-1a9b-4496-b2ed-8bdba14f824c",
+            "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+            "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+            "original_filename": "s10207-026-01274-6.pdf",
+            "authors": [
+              "Ismail Erkek"
+            ],
+            "publication_year": 2026,
+            "page_number": 8,
+            "section_name": "Abstract",
+            "chunk_index": 14,
+            "excerpt": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and",
+            "retrieval_sources": [
+              "dense",
+              "bm25"
+            ],
+            "dense_score": 0.70671016,
+            "bm25_score": 38.226100173656526,
+            "rrf_score": 0.032018442622950824,
+            "verified": true
+          }
+        ]
+      },
+      "generated_answer_text": "Direct Evidence:\n- The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder. [C1, C2]\n\nExplanation:\nIn the study by Erkek & Irmak (2026), the physics-informed hydroelectric power plant digital twin is structured around five functional process modules: the reservoir pool, generator, turbine, transformer, and line feeder [C1, C2, C5].",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "94c1a06f-d99e-45d0-89af-b79ba6bf37f4",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 8,
+          "chunk_index": 15,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "de19211e-1a9b-4496-b2ed-8bdba14f824c",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 8,
+          "chunk_index": 14,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "9e2d0417-7f44-45f7-b388-b8cb344c562f",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 17,
+          "chunk_index": 34,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "09becad9-b9e5-4d07-bd9b-c63702d030b9",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 8,
+          "chunk_index": 16,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "c25d70e6-9907-450a-afc5-7ba25e508a0a",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 1,
+          "chunk_index": 0,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "3520c320-9a3b-4deb-a8e0-071dbee0abe9",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 18,
+          "chunk_index": 35,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "64f100f3-1539-4606-bf3e-bebdc364ebea",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 4,
+          "chunk_index": 6,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "202cdf9d-184a-47ae-81d2-813778693053",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 9,
+          "chunk_index": 17,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "7469f9fe-bf24-40eb-acc0-c31469727091",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 12,
+          "chunk_index": 23,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "c908fc2d-76f6-478f-b708-334347f7aee9",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 2,
+          "chunk_index": 3,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "94c1a06f-d99e-45d0-89af-b79ba6bf37f4",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "original_filename": "s10207-026-01274-6.pdf",
+          "authors": [
+            "Ismail Erkek"
+          ],
+          "publication_year": 2026,
+          "page_number": 8,
+          "section_name": "Abstract",
+          "chunk_index": 15,
+          "excerpt": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder. Within each module, raw input measurements are converted into derived hydraulic, mechanical, or electrical state indicators that collectively describe the nominal operating condition of the plant.",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ],
+          "dense_score": 0.7463405,
+          "bm25_score": 25.21629417052241,
+          "rrf_score": 0.032266458495966696,
+          "verified": true
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "de19211e-1a9b-4496-b2ed-8bdba14f824c",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "original_filename": "s10207-026-01274-6.pdf",
+          "authors": [
+            "Ismail Erkek"
+          ],
+          "publication_year": 2026,
+          "page_number": 8,
+          "section_name": "Abstract",
+          "chunk_index": 14,
+          "excerpt": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ],
+          "dense_score": 0.70671016,
+          "bm25_score": 38.226100173656526,
+          "rrf_score": 0.032018442622950824,
+          "verified": true
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_1": 0.5,
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.4,
+        "precision_at_10": 0.2,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_3": 1.0,
+        "hit_rate_at_5": 1.0,
+        "hit_rate_at_10": 1.0,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "doc_recall_at_5": 1.0,
+        "doc_recall_at_10": 1.0
+      },
+      "answer_correctness": {
+        "factual_key_term_recall": 1.0,
+        "completeness": 1.0,
+        "question_relevance": 0.9375,
+        "expected_token_f1": 0.444444,
+        "numeric_match_rate": null,
+        "evaluation_method": "deterministic_lexical_numeric_proxy",
+        "is_human_verified": false
+      },
+      "faithfulness": {
+        "total_claims": 2,
+        "supported_claims": 2,
+        "unsupported_claims": 0,
+        "faithfulness_ratio": 1.0,
+        "claim_details": [
+          {
+            "claim_id": "E1",
+            "source_section": "direct_evidence",
+            "text": "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder.",
+            "cited_ids": [
+              "C1",
+              "C2"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S1",
+            "source_section": "explanation",
+            "text": "In the study by Erkek & Irmak (2026), the physics-informed hydroelectric power plant digital twin is structured around five functional process modules: the reservoir pool, generator, turbine, transformer, and line feeder [C1, C2, C5].",
+            "cited_ids": [],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.821429,
+            "missing_numeric_tokens": []
+          }
+        ]
+      },
+      "citation_quality": {
+        "emitted_citations_count": 2,
+        "valid_citations_count": 2,
+        "invalid_citations_count": 0,
+        "missing_citations_count": 1,
+        "citation_doc_precision": 1.0,
+        "citation_chunk_precision": 1.0,
+        "citation_chunk_coverage": 1.0,
+        "citation_doc_coverage": 1.0,
+        "supported_citation_claims": 1,
+        "unsupported_citation_claims": 1,
+        "citation_claim_support_rate": 0.5
+      },
+      "abstention_quality": {
+        "is_unanswerable": false,
+        "abstained": false,
+        "correct_abstention": null,
+        "false_answer": null,
+        "unsupported_answer": null,
+        "incorrect_abstention": false
+      },
+      "latency_ms": {
+        "embed_ms": 1485.323,
+        "retrieval_ms": 3944.14,
+        "generation_ms": 3418.56,
+        "total_end_to_end_ms": 10018.88
+      },
+      "tokens": {
+        "prompt_tokens": 5667,
+        "output_tokens": 165,
+        "total_tokens": 5832
+      },
+      "model_info": {
+        "retrieval_strategy": "hybrid",
+        "embedding_model": "gemini-embedding-001",
+        "generation_model": "gemini-3.5-flash-lite",
+        "qa_prompt_version": "grounded-qa-v1.0.0"
+      },
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "question_id": "rl-035",
+      "question": "Across all five papers, which evaluation datasets are uniquely used in only one paper versus shared across multiple papers?",
+      "question_category": "cross_paper_comparison",
+      "difficulty": "hard",
+      "is_unanswerable": false,
+      "expected_answer": "SWaT is shared by 4 of the 5 papers (Meli, Pinto et al., Siddique et al., and Birihanu & Lendák). Datasets uniquely evaluated in a single paper are: the hydroelectric power plant digital twin dataset (Erkek & Irmak), the SoftBank Pepper robot dataset (Meli), WADI (Siddique et al.), and HIL-HAI & IoT-Modbus (Birihanu & Lendák). Clarification: Pinto et al. mention WADI in their 10-dataset candidate screening list (p. 5) without experimentally evaluating it.",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "6e658f53-39a7-4f37-a2e3-9439a821e7dd",
+        "c1b33c44-b592-4044-a217-d5988ae23cf7",
+        "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+        "297b24b2-064d-461b-adba-57384f4ade91",
+        "7a73de7c-4d99-4fa7-9a11-c94e6d11fe2f"
+      ],
+      "relevant_page_numbers": [
+        3,
+        4,
+        5,
+        6,
+        11
+      ],
+      "document_scope_mode": "corpus_all_eligible_documents",
+      "judge_assessment": null,
+      "status": "SUCCEEDED",
+      "abstained": false,
+      "grounded": true,
+      "generated_answer": {
+        "abstained": false,
+        "abstention_reason": null,
+        "grounded": true,
+        "answer_sections": {
+          "direct_evidence": [
+            {
+              "statement": "The Forward-Backward GAN (FBGAN) approach was tested on MNIST and KDD99 benchmark datasets.",
+              "citation_ids": [
+                "C1"
+              ]
+            },
+            {
+              "statement": "A GAN-based intrusion detection system (G-IDS) was assessed using the NSL-KDD dataset.",
+              "citation_ids": [
+                "C1"
+              ]
+            },
+            {
+              "statement": "Zenati et al. applied their method to an image dataset (MNIST) and a cyber intrusion dataset (KDD99 10 %).",
+              "citation_ids": [
+                "C1"
+              ]
+            },
+            {
+              "statement": "Researchers utilizing the enhanced BiGAN training structures used the KDDCup99 dataset.",
+              "citation_ids": [
+                "C1"
+              ]
+            },
+            {
+              "statement": "The study evaluating correlation-based anomaly detection used the SWaT, HAI, and IoT Modbus datasets.",
+              "citation_ids": [
+                "C2"
+              ]
+            },
+            {
+              "statement": "The GAN-LSTM model performance was compared against MAD-GAN across the SWaT and WADI datasets.",
+              "citation_ids": [
+                "C4"
+              ]
+            },
+            {
+              "statement": "Analysis and evaluations were conducted on ten datasets including NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, MedBIoT, SWAT, WADI, and HAI Security Dataset.",
+              "citation_ids": [
+                "C6"
+              ]
+            }
+          ],
+          "explanation": "Based on the retrieved sources, the evaluation datasets can be categorized into those uniquely appearing in a single paper versus those shared across multiple papers. \n\nDatasets shared across multiple papers:\n- **SWaT (or SWAT)**: Mentioned across multiple sources as an evaluation or analyzed dataset [C2, C4, C6].\n- **WADI**: Mentioned across multiple sources [C4, C6].\n- **HAI (or HAI Security Dataset)**: Mentioned across multiple sources [C2, C6].\n- **MNIST**: Mentioned as being used in multiple studies or models [C1].\n- **KDD99 (including KDD99 10% / KDDCup99)**: Mentioned across multiple studies [C1].\n\nDatasets uniquely used or mentioned in only one paper among the retrieved sources:\n- **NSL-KDD**: Uniquely associated with the G-IDS framework discussion in [C1].\n- **IoT Modbus (or IoT modus)**: Uniquely evaluated in the correlation-based anomaly detection study [C2].\n- **NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, and MedBIoT**: Evaluated as part of the ten datasets in the unsupervised learning anomaly detection study [C6].",
+          "conflicts_or_gaps": null
+        },
+        "citations": [
+          {
+            "citation_id": "C1",
+            "chunk_id": "dc822033-247c-4ebd-a616-e6b801f1bf24",
+            "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+            "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+            "original_filename": "1-s2.0-S2773186325000714-main.pdf",
+            "authors": [
+              "Md Shakil Siddique"
+            ],
+            "publication_year": 2025,
+            "page_number": 3,
+            "section_name": null,
+            "chunk_index": 5,
+            "excerpt": "Additionally, a GAN-based intrusion detection system (G-IDS) was introduced in [11], utilizing the NSL-KDD dataset. The authors structured their G-IDS framework into four key segments and assessed its performance by incrementally splitting the dataset into 20 %, 40 %, 60 %, 80 %, and 100 % subsets.",
+            "retrieval_sources": [
+              "dense",
+              "bm25"
+            ],
+            "dense_score": 0.67203736,
+            "bm25_score": 13.824563463551101,
+            "rrf_score": 0.03252247488101534,
+            "verified": true
+          },
+          {
+            "citation_id": "C2",
+            "chunk_id": "ef2b87c3-a2ec-4c32-beb9-0303023d35ab",
+            "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+            "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+            "original_filename": "frai-7-1508821.pdf",
+            "authors": [
+              "Ermiyas Birihanu"
+            ],
+            "publication_year": 2025,
+            "page_number": 6,
+            "section_name": null,
+            "chunk_index": 15,
+            "excerpt": "The proposed model combined the normal and attack records for each dataset, resulting in 946,719 records for the SWaT dataset, 995,404 records for the HAI dataset, and 287,156 records for the IoT Modbus dataset. All features were retained to account for potential anomalies across any attribute.",
+            "retrieval_sources": [
+              "dense",
+              "bm25"
+            ],
+            "dense_score": 0.66590935,
+            "bm25_score": 10.131150592223896,
+            "rrf_score": 0.0293236301369863,
+            "verified": true
+          },
+          {
+            "citation_id": "C4",
+            "chunk_id": "5aa45f0e-8163-41bd-89db-00537b8a6042",
+            "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+            "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+            "original_filename": "1-s2.0-S2773186325000714-main.pdf",
+            "authors": [
+              "Md Shakil Siddique"
+            ],
+            "publication_year": 2025,
+            "page_number": 14,
+            "section_name": "3. Methodology",
+            "chunk_index": 37,
+            "excerpt": "The key takeaways from the results are as follows: • High Accuracy in Detecting Cyber Intrusions: The GAN-LSTM model outperforms MAD-GAN in accuracy across both datasets. The model achieves 87.0 % accuracy in SWaT and 91.0 % accuracy in WADI, demonstrating its ability to generalize well across different datasets.",
+            "retrieval_sources": [
+              "dense",
+              "bm25"
+            ],
+            "dense_score": 0.63972044,
+            "bm25_score": 9.944033376561633,
+            "rrf_score": 0.026013513513513515,
+            "verified": true
+          },
+          {
+            "citation_id": "C6",
+            "chunk_id": "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+            "document_id": "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+            "document_title": "Enhancing Critical Infrastructure Security: Unsupervised Learning Approaches for Anomaly Detection",
+            "original_filename": "s44196-024-00644-z.pdf",
+            "authors": [
+              "Andrea Pinto"
+            ],
+            "publication_year": 2024,
+            "page_number": 5,
+            "section_name": "Abstract",
+            "chunk_index": 11,
+            "excerpt": "The evaluated datasets were as follows: NGIDS-DS [20], TON IoT [21], MQTT-IOT-IDS [22], X-IIoTID [23], Edge-IIoTset [24], NF-UQ-NIDS-v2 [25], MedBIoT [26], SWAT [27], WADI,1 HAI Security Dataset [28].",
+            "retrieval_sources": [
+              "dense"
+            ],
+            "dense_score": 0.66874313,
+            "bm25_score": null,
+            "rrf_score": 0.016129032258064516,
+            "verified": true
+          }
+        ]
+      },
+      "generated_answer_text": "Direct Evidence:\n- The Forward-Backward GAN (FBGAN) approach was tested on MNIST and KDD99 benchmark datasets. [C1]\n- A GAN-based intrusion detection system (G-IDS) was assessed using the NSL-KDD dataset. [C1]\n- Zenati et al. applied their method to an image dataset (MNIST) and a cyber intrusion dataset (KDD99 10 %). [C1]\n- Researchers utilizing the enhanced BiGAN training structures used the KDDCup99 dataset. [C1]\n- The study evaluating correlation-based anomaly detection used the SWaT, HAI, and IoT Modbus datasets. [C2]\n- The GAN-LSTM model performance was compared against MAD-GAN across the SWaT and WADI datasets. [C4]\n- Analysis and evaluations were conducted on ten datasets including NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, MedBIoT, SWAT, WADI, and HAI Security Dataset. [C6]\n\nExplanation:\nBased on the retrieved sources, the evaluation datasets can be categorized into those uniquely appearing in a single paper versus those shared across multiple papers. \n\nDatasets shared across multiple papers:\n- **SWaT (or SWAT)**: Mentioned across multiple sources as an evaluation or analyzed dataset [C2, C4, C6].\n- **WADI**: Mentioned across multiple sources [C4, C6].\n- **HAI (or HAI Security Dataset)**: Mentioned across multiple sources [C2, C6].\n- **MNIST**: Mentioned as being used in multiple studies or models [C1].\n- **KDD99 (including KDD99 10% / KDDCup99)**: Mentioned across multiple studies [C1].\n\nDatasets uniquely used or mentioned in only one paper among the retrieved sources:\n- **NSL-KDD**: Uniquely associated with the G-IDS framework discussion in [C1].\n- **IoT Modbus (or IoT modus)**: Uniquely evaluated in the correlation-based anomaly detection study [C2].\n- **NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, and MedBIoT**: Evaluated as part of the ten datasets in the unsupervised learning anomaly detection study [C6].",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "dc822033-247c-4ebd-a616-e6b801f1bf24",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 3,
+          "chunk_index": 5,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "ef2b87c3-a2ec-4c32-beb9-0303023d35ab",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "page_number": 6,
+          "chunk_index": 15,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "b57d37ec-68d4-45bc-a693-9bafacf4f846",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 3,
+          "chunk_index": 8,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "5aa45f0e-8163-41bd-89db-00537b8a6042",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 14,
+          "chunk_index": 37,
+          "section_name": "3. Methodology",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "1e4be6c1-f468-4c1f-9c36-bfdf25a93a76",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "page_number": 3,
+          "chunk_index": 7,
+          "section_name": null,
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+          "document_id": "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+          "document_title": "Enhancing Critical Infrastructure Security: Unsupervised Learning Approaches for Anomaly Detection",
+          "page_number": 5,
+          "chunk_index": 11,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense"
+          ]
+        },
+        {
+          "chunk_id": "1b33293b-fd8f-43b2-b753-defeadc2e4bb",
+          "document_id": "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+          "document_title": "Explainable Online Unsupervised Anomaly Detection for Cyber-Physical Systems via Causal Discovery from Time Series*",
+          "page_number": 6,
+          "chunk_index": 17,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense"
+          ]
+        },
+        {
+          "chunk_id": "ca8fd9a2-c735-4b9b-852c-8996d83b9311",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "page_number": 10,
+          "chunk_index": 23,
+          "section_name": null,
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "7c5dc97a-4c37-4d67-971c-6bb4dd851cb3",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "page_number": 12,
+          "chunk_index": 27,
+          "section_name": null,
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "841eff44-ff84-40b9-a966-582d2fbf9611",
+          "document_id": "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+          "document_title": "Enhancing Critical Infrastructure Security: Unsupervised Learning Approaches for Anomaly Detection",
+          "page_number": 16,
+          "chunk_index": 35,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "citation_id": "C1",
+          "chunk_id": "dc822033-247c-4ebd-a616-e6b801f1bf24",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "original_filename": "1-s2.0-S2773186325000714-main.pdf",
+          "authors": [
+            "Md Shakil Siddique"
+          ],
+          "publication_year": 2025,
+          "page_number": 3,
+          "section_name": null,
+          "chunk_index": 5,
+          "excerpt": "Additionally, a GAN-based intrusion detection system (G-IDS) was introduced in [11], utilizing the NSL-KDD dataset. The authors structured their G-IDS framework into four key segments and assessed its performance by incrementally splitting the dataset into 20 %, 40 %, 60 %, 80 %, and 100 % subsets.",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ],
+          "dense_score": 0.67203736,
+          "bm25_score": 13.824563463551101,
+          "rrf_score": 0.03252247488101534,
+          "verified": true
+        },
+        {
+          "citation_id": "C2",
+          "chunk_id": "ef2b87c3-a2ec-4c32-beb9-0303023d35ab",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "original_filename": "frai-7-1508821.pdf",
+          "authors": [
+            "Ermiyas Birihanu"
+          ],
+          "publication_year": 2025,
+          "page_number": 6,
+          "section_name": null,
+          "chunk_index": 15,
+          "excerpt": "The proposed model combined the normal and attack records for each dataset, resulting in 946,719 records for the SWaT dataset, 995,404 records for the HAI dataset, and 287,156 records for the IoT Modbus dataset. All features were retained to account for potential anomalies across any attribute.",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ],
+          "dense_score": 0.66590935,
+          "bm25_score": 10.131150592223896,
+          "rrf_score": 0.0293236301369863,
+          "verified": true
+        },
+        {
+          "citation_id": "C4",
+          "chunk_id": "5aa45f0e-8163-41bd-89db-00537b8a6042",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "original_filename": "1-s2.0-S2773186325000714-main.pdf",
+          "authors": [
+            "Md Shakil Siddique"
+          ],
+          "publication_year": 2025,
+          "page_number": 14,
+          "section_name": "3. Methodology",
+          "chunk_index": 37,
+          "excerpt": "The key takeaways from the results are as follows: • High Accuracy in Detecting Cyber Intrusions: The GAN-LSTM model outperforms MAD-GAN in accuracy across both datasets. The model achieves 87.0 % accuracy in SWaT and 91.0 % accuracy in WADI, demonstrating its ability to generalize well across different datasets.",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ],
+          "dense_score": 0.63972044,
+          "bm25_score": 9.944033376561633,
+          "rrf_score": 0.026013513513513515,
+          "verified": true
+        },
+        {
+          "citation_id": "C6",
+          "chunk_id": "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+          "document_id": "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+          "document_title": "Enhancing Critical Infrastructure Security: Unsupervised Learning Approaches for Anomaly Detection",
+          "original_filename": "s44196-024-00644-z.pdf",
+          "authors": [
+            "Andrea Pinto"
+          ],
+          "publication_year": 2024,
+          "page_number": 5,
+          "section_name": "Abstract",
+          "chunk_index": 11,
+          "excerpt": "The evaluated datasets were as follows: NGIDS-DS [20], TON IoT [21], MQTT-IOT-IDS [22], X-IIoTID [23], Edge-IIoTset [24], NF-UQ-NIDS-v2 [25], MedBIoT [26], SWAT [27], WADI,1 HAI Security Dataset [28].",
+          "retrieval_sources": [
+            "dense"
+          ],
+          "dense_score": 0.66874313,
+          "bm25_score": null,
+          "rrf_score": 0.016129032258064516,
+          "verified": true
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.2,
+        "precision_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.1,
+        "mrr_at_10": 0.16666666666666666,
+        "ndcg_at_10": 0.12081130269949418,
+        "hit_rate_at_1": 0.0,
+        "hit_rate_at_3": 0.0,
+        "hit_rate_at_5": 0.0,
+        "hit_rate_at_10": 1.0,
+        "doc_recall_at_1": 0.2,
+        "doc_recall_at_3": 0.4,
+        "doc_recall_at_5": 0.4,
+        "doc_recall_at_10": 0.8
+      },
+      "answer_correctness": {
+        "factual_key_term_recall": 0.395349,
+        "completeness": 0.376744,
+        "question_relevance": 0.857143,
+        "expected_token_f1": 0.138408,
+        "numeric_match_rate": 0.333333,
+        "evaluation_method": "deterministic_lexical_numeric_proxy",
+        "is_human_verified": false
+      },
+      "faithfulness": {
+        "total_claims": 16,
+        "supported_claims": 16,
+        "unsupported_claims": 0,
+        "faithfulness_ratio": 1.0,
+        "claim_details": [
+          {
+            "claim_id": "E1",
+            "source_section": "direct_evidence",
+            "text": "The Forward-Backward GAN (FBGAN) approach was tested on MNIST and KDD99 benchmark datasets.",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E2",
+            "source_section": "direct_evidence",
+            "text": "A GAN-based intrusion detection system (G-IDS) was assessed using the NSL-KDD dataset.",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E3",
+            "source_section": "direct_evidence",
+            "text": "Zenati et al. applied their method to an image dataset (MNIST) and a cyber intrusion dataset (KDD99 10 %).",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E4",
+            "source_section": "direct_evidence",
+            "text": "Researchers utilizing the enhanced BiGAN training structures used the KDDCup99 dataset.",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E5",
+            "source_section": "direct_evidence",
+            "text": "The study evaluating correlation-based anomaly detection used the SWaT, HAI, and IoT Modbus datasets.",
+            "cited_ids": [
+              "C2"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E6",
+            "source_section": "direct_evidence",
+            "text": "The GAN-LSTM model performance was compared against MAD-GAN across the SWaT and WADI datasets.",
+            "cited_ids": [
+              "C4"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 0.923077,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "E7",
+            "source_section": "direct_evidence",
+            "text": "Analysis and evaluations were conducted on ten datasets including NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, MedBIoT, SWAT, WADI, and HAI Security Dataset.",
+            "cited_ids": [
+              "C6"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 1.0,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S1",
+            "source_section": "explanation",
+            "text": "Based on the retrieved sources, the evaluation datasets can be categorized into those uniquely appearing in a single paper versus those shared across multiple papers.",
+            "cited_ids": [],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.588235,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S2",
+            "source_section": "explanation",
+            "text": "Datasets shared across multiple papers:\n- **SWaT (or SWAT)**: Mentioned across multiple sources as an evaluation or analyzed dataset [C2, C4, C6].",
+            "cited_ids": [],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.5,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S3",
+            "source_section": "explanation",
+            "text": "- **WADI**: Mentioned across multiple sources [C4, C6].",
+            "cited_ids": [],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.571429,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S4",
+            "source_section": "explanation",
+            "text": "- **HAI (or HAI Security Dataset)**: Mentioned across multiple sources [C2, C6].",
+            "cited_ids": [],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.666667,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S5",
+            "source_section": "explanation",
+            "text": "- **MNIST**: Mentioned as being used in multiple studies or models [C1].",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": false,
+            "token_overlap_ratio": 0.714286,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S6",
+            "source_section": "explanation",
+            "text": "- **KDD99 (including KDD99 10% / KDDCup99)**: Mentioned across multiple studies [C1].",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 0.875,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S7",
+            "source_section": "explanation",
+            "text": "Datasets uniquely used or mentioned in only one paper among the retrieved sources:\n- **NSL-KDD**: Uniquely associated with the G-IDS framework discussion in [C1].",
+            "cited_ids": [
+              "C1"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 0.722222,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S8",
+            "source_section": "explanation",
+            "text": "- **IoT Modbus (or IoT modus)**: Uniquely evaluated in the correlation-based anomaly detection study [C2].",
+            "cited_ids": [
+              "C2"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 0.909091,
+            "missing_numeric_tokens": []
+          },
+          {
+            "claim_id": "S9",
+            "source_section": "explanation",
+            "text": "- **NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, and MedBIoT**: Evaluated as part of the ten datasets in the unsupervised learning anomaly detection study [C6].",
+            "cited_ids": [
+              "C6"
+            ],
+            "supported_by_retrieved": true,
+            "supported_by_cited": true,
+            "token_overlap_ratio": 0.928571,
+            "missing_numeric_tokens": []
+          }
+        ]
+      },
+      "citation_quality": {
+        "emitted_citations_count": 4,
+        "valid_citations_count": 4,
+        "invalid_citations_count": 0,
+        "missing_citations_count": 4,
+        "citation_doc_precision": 1.0,
+        "citation_chunk_precision": 0.25,
+        "citation_chunk_coverage": 0.2,
+        "citation_doc_coverage": 0.6,
+        "supported_citation_claims": 11,
+        "unsupported_citation_claims": 5,
+        "citation_claim_support_rate": 0.6875
+      },
+      "abstention_quality": {
+        "is_unanswerable": false,
+        "abstained": false,
+        "correct_abstention": null,
+        "false_answer": null,
+        "unsupported_answer": null,
+        "incorrect_abstention": false
+      },
+      "latency_ms": {
+        "embed_ms": 885.119,
+        "retrieval_ms": 3220.07,
+        "generation_ms": 5046.11,
+        "total_end_to_end_ms": 8651.21
+      },
+      "tokens": {
+        "prompt_tokens": 5497,
+        "output_tokens": 758,
+        "total_tokens": 6255
+      },
+      "model_info": {
+        "retrieval_strategy": "hybrid",
+        "embedding_model": "gemini-embedding-001",
+        "generation_model": "gemini-3.5-flash-lite",
+        "qa_prompt_version": "grounded-qa-v1.0.0"
+      },
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "question_id": "rl-036",
+      "question": "What precision and F1-score does the proposed anomaly detector achieve on the Tennessee Eastman Process (TEP) benchmark in these five papers?",
+      "question_category": "unanswerable",
+      "difficulty": "hard",
+      "is_unanswerable": true,
+      "expected_answer": "Unanswerable: insufficient evidence in the provided papers.",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "document_scope_mode": "corpus_all_eligible_documents",
+      "judge_assessment": null,
+      "status": "SUCCEEDED",
+      "abstained": true,
+      "grounded": false,
+      "generated_answer": {
+        "abstained": true,
+        "abstention_reason": "The retrieved evidence does not contain information or metrics about the Tennessee Eastman Process (TEP) benchmark for any of the proposed anomaly detectors in the provided papers.",
+        "grounded": false,
+        "answer_sections": {
+          "direct_evidence": [],
+          "explanation": "",
+          "conflicts_or_gaps": null
+        },
+        "citations": []
+      },
+      "generated_answer_text": "[ABSTAINED] The retrieved evidence does not contain information or metrics about the Tennessee Eastman Process (TEP) benchmark for any of the proposed anomaly detectors in the provided papers.",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "ae9b21ff-4a0d-4292-a8c2-ac825f820a4a",
+          "document_id": "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+          "document_title": "Explainable Online Unsupervised Anomaly Detection for Cyber-Physical Systems via Causal Discovery from Time Series*",
+          "page_number": 4,
+          "chunk_index": 9,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "21ae1c0c-d3db-4497-ae4b-e21a8f5ab8fe",
+          "document_id": "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+          "document_title": "Enhancing Critical Infrastructure Security: Unsupervised Learning Approaches for Anomaly Detection",
+          "page_number": 4,
+          "chunk_index": 10,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "0b4ba746-7ace-4a21-8f97-7a5f543575a5",
+          "document_id": "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+          "document_title": "Explainable digital twin–driven ensemble anomaly detection framework for cyber-physical infrastructure security",
+          "page_number": 13,
+          "chunk_index": 25,
+          "section_name": "Abstract",
+          "retrieval_sources": [
+            "dense",
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "c68eb2ea-ce30-4d69-bf83-24d2dcc8b7c9",
+          "document_id": "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+          "document_title": "Explainable Online Unsupervised Anomaly Detection for Cyber-Physical Systems via Causal Discovery from Time Series*",
+          "page_number": 1,
+          "chunk_index": 0,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense"
+          ]
+        },
+        {
+          "chunk_id": "a8f2bacf-77c5-4e7f-be3e-826bfa084ee2",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 12,
+          "chunk_index": 31,
+          "section_name": "3. Methodology",
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "1b33293b-fd8f-43b2-b753-defeadc2e4bb",
+          "document_id": "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+          "document_title": "Explainable Online Unsupervised Anomaly Detection for Cyber-Physical Systems via Causal Discovery from Time Series*",
+          "page_number": 6,
+          "chunk_index": 17,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense"
+          ]
+        },
+        {
+          "chunk_id": "dc822033-247c-4ebd-a616-e6b801f1bf24",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 3,
+          "chunk_index": 5,
+          "section_name": null,
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "aac33f1a-9f89-4f9f-a45f-732f1b7a625c",
+          "document_id": "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+          "document_title": "Explainable Online Unsupervised Anomaly Detection for Cyber-Physical Systems via Causal Discovery from Time Series*",
+          "page_number": 6,
+          "chunk_index": 15,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense"
+          ]
+        },
+        {
+          "chunk_id": "d0779a5f-1beb-4615-ad0b-0a2edf8b5758",
+          "document_id": "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+          "document_title": "An intelligent intrusion detection system for cyber-physical systems using GAN-LSTM networks",
+          "page_number": 14,
+          "chunk_index": 36,
+          "section_name": "3. Methodology",
+          "retrieval_sources": [
+            "bm25"
+          ]
+        },
+        {
+          "chunk_id": "c33655b7-f0f1-48d4-9d3c-0cbe67c2cf7a",
+          "document_id": "2801c206-b94a-48af-a17b-6ee72329319a",
+          "document_title": "Explainable correlation-based anomaly detection for Industrial Control Systems",
+          "page_number": 13,
+          "chunk_index": 31,
+          "section_name": null,
+          "retrieval_sources": [
+            "dense"
+          ]
+        }
+      ],
+      "citations": [],
+      "retrieval_metrics": null,
+      "answer_correctness": null,
+      "faithfulness": {
+        "total_claims": 0,
+        "supported_claims": 0,
+        "unsupported_claims": 0,
+        "faithfulness_ratio": 1.0,
+        "claim_details": []
+      },
+      "citation_quality": {
+        "emitted_citations_count": 0,
+        "valid_citations_count": 0,
+        "invalid_citations_count": 0,
+        "missing_citations_count": 0,
+        "citation_doc_precision": 1.0,
+        "citation_chunk_precision": 1.0,
+        "citation_chunk_coverage": 1.0,
+        "citation_doc_coverage": 1.0,
+        "supported_citation_claims": 0,
+        "unsupported_citation_claims": 0,
+        "citation_claim_support_rate": 1.0
+      },
+      "abstention_quality": {
+        "is_unanswerable": true,
+        "abstained": true,
+        "correct_abstention": true,
+        "false_answer": false,
+        "unsupported_answer": false,
+        "incorrect_abstention": null
+      },
+      "latency_ms": {
+        "embed_ms": 525.361,
+        "retrieval_ms": 1674.98,
+        "generation_ms": 7524.7,
+        "total_end_to_end_ms": 9582.41
+      },
+      "tokens": {
+        "prompt_tokens": 6206,
+        "output_tokens": 165,
+        "total_tokens": 6371
+      },
+      "model_info": {
+        "retrieval_strategy": "hybrid",
+        "embedding_model": "gemini-embedding-001",
+        "generation_model": "gemini-3.5-flash-lite",
+        "qa_prompt_version": "grounded-qa-v1.0.0"
+      },
+      "error_code": null,
+      "error_message": null
+    }
+  ]
+}

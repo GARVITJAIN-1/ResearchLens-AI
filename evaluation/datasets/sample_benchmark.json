@@ -1,0 +1,8 @@
+{
+  "dataset_name": "researchlens-retrieval-benchmark",
+  "dataset_version": "1.0.0",
+  "description": "Manually reviewed multi-document retrieval benchmark for ResearchLens AI. Populate via evaluation/generate_candidates.py from ingested papers and promote verified items from UNREVIEWED to APPROVED.",
+  "created_at": "2026-12-17T10:35:00Z",
+  "updated_at": "2026-12-17T10:35:00Z",
+  "questions": []
+}

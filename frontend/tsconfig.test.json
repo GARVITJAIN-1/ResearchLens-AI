@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "incremental": false
+  },
+  "include": [
+    "src/lib/__tests__/**/*.ts",
+    "src/lib/api.ts",
+    "src/lib/chatUtils.ts",
+    "src/types/**/*.ts"
+  ]
+}

@@ -1,0 +1,1100 @@
+{
+  "dataset_name": "researchlens-phase7-benchmark-candidates",
+  "dataset_version": "1.0.0",
+  "description": "40 UNREVIEWED benchmark candidate questions grounded in Neon DocumentChunk records across the 5 uploaded CPS/ICS security research papers. Requires manual review before APPROVED promotion.",
+  "created_at": "2026-12-17T14:01:43.456520Z",
+  "updated_at": "2026-12-17T14:01:43.456520Z",
+  "questions": [
+    {
+      "question_id": "rl-001",
+      "question": "What five functional process modules organize the physics-informed hydroelectric power plant digital twin in Erkek & Irmak (2026)?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "de19211e-1a9b-4496-b2ed-8bdba14f824c",
+        "94c1a06f-d99e-45d0-89af-b79ba6bf37f4"
+      ],
+      "relevant_page_numbers": [
+        8
+      ],
+      "relevance_grade": 3,
+      "question_category": "factual",
+      "expected_answer": "It is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder.",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and",
+        "expected nominal output behavior of the physical system from observed inputs. The digital twin is organized into five functional process modules: reservoir pool, generator, turbine, transformer, and line feeder."
+      ]
+    },
+    {
+      "question_id": "rl-002",
+      "question": "How many raw physical-system records, aligned development/test samples, and labeled normal vs. anomalous evaluation instances are in Erkek & Irmak's hydroelectric dataset?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "6e658f53-39a7-4f37-a2e3-9439a821e7dd",
+        "7469f9fe-bf24-40eb-acc0-c31469727091"
+      ],
+      "relevant_page_numbers": [
+        11,
+        12
+      ],
+      "relevance_grade": 3,
+      "question_category": "dataset_identification",
+      "expected_answer": "The dataset has 163,621 raw development records (24,234 aligned samples) and 16,667 raw external test records (2,560 aligned samples), producing 2,449 labeled evaluation samples (1,340 normal and 1,109 anomalous).",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "In total, 163621 raw physical-system records have been acquired during the development phase. After preprocessing, timestamp synchronization, and variable matching between the physical and virtual layers, 24234 aligned multivariate recordshavebeenretainedasusabledigitaltwindevelopment samples.",
+        "Raw field records for DT development 163,621 Aligned DT development samples 24,234 Raw field records for external test 16,667 Aligned DT test samples 2,560 Final labeled evaluation samples 2,449 Normal samples 1,340 Anomalous samples 1,109"
+      ]
+    },
+    {
+      "question_id": "rl-003",
+      "question": "Which four unsupervised anomaly detectors are combined in Erkek & Irmak's weighted voting ensemble, and how are their outputs fused?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "8c6bc5f2-47e4-4513-adf5-8fccbf0fffe8",
+        "7efe0ead-e139-4c99-85c7-174046735775"
+      ],
+      "relevant_page_numbers": [
+        3,
+        10
+      ],
+      "relevance_grade": 3,
+      "question_category": "methodology_identification",
+      "expected_answer": "It combines Isolation Forest, Elliptic Envelope, One-Class Support Vector Machine, and Local Outlier Factor. Each model outputs a binary anomaly decision (0 or 1) from digital-twin deviation features, which are combined via a linear weighted sum weighted by validation performance/stability and thresholded against tau.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "A heterogeneous ensemble learning strategy combining Isolation Forest, Elliptic Envelope, One-Class Support Vector Machine, and Local Outlier Factor is developed to improve robustness against diverse cyber and operational anomaly patterns.",
+        "This ensemble mechanism reduces sensitivity to outliers produced by any single model and enhances decision stability under fluctuating operational conditions."
+      ]
+    },
+    {
+      "question_id": "rl-004",
+      "question": "In Erkek & Irmak (2026) Table 4, what ROC-AUC, F1-score, False Alarm Rate (FAR), and Accuracy did the proposed ensemble achieve compared to the AE and LSTM-AE baselines?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "0b4ba746-7ace-4a21-8f97-7a5f543575a5"
+      ],
+      "relevant_page_numbers": [
+        13
+      ],
+      "relevance_grade": 3,
+      "question_category": "numerical_result",
+      "expected_answer": "The proposed weighted voting ensemble achieved ROC-AUC 0.9725, F1 0.9690, FAR 5.30%, and Accuracy 0.9710. By contrast, AE achieved ROC-AUC 0.9785, F1 0.8765, FAR 20.76%, and Accuracy 0.8754, while LSTM-AE achieved ROC-AUC 0.9830, F1 0.8544, FAR 28.23%, and Accuracy 0.8456.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Model ROC-AUC F1 FAR (%) Accuracy IF 0.9694 0.9643 6.12 0.9665 EE 0.9255 0.9187 5.07 0.9277 OC-SVM 0.8815 0.8679 4.85 0.8881 LOF 0.9692 0.9643 5.90 0.9665 AE 0.9785 0.8765 20.76 0.8754 LSTM-AE 0.9830 0.8544 28.23 0.8456 Ensemble 0.9725 0.9690 5.30 0.9710"
+      ]
+    },
+    {
+      "question_id": "rl-005",
+      "question": "Why did the hydroelectric digital twin yield a negative R2 (-360.3563) for reservoir water level despite low percentage error, and what code availability restriction does Erkek & Irmak report?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "7469f9fe-bf24-40eb-acc0-c31469727091",
+        "0b4ba746-7ace-4a21-8f97-7a5f543575a5",
+        "ff76fd23-9283-4d4b-8aa4-ea18c1698e1d"
+      ],
+      "relevant_page_numbers": [
+        12,
+        13,
+        17
+      ],
+      "relevance_grade": 2,
+      "question_category": "limitations",
+      "expected_answer": "The negative R2 (-360.3563) for reservoir water level occurred primarily due to the signal's low variance rather than poor prediction accuracy, as MAPE (1.7158%) and CVRMSE (1.7390%) stayed low. Additionally, the code cannot be publicly shared due to institutional restrictions (available only upon reasonable request).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Although the reservoir-level signal produced a low R2 value, its percentage-based error remained limited (MAPE = 1.7158%; CVRMSE = 1.7390%), indicating that the reduced R2 is primarily attributable to the low variance of the signal rather than poor prediction quality.",
+        "Reservoir water level 6661 4.4719 4.5323 1.7390 -360.3563 1.7158",
+        "Code Availability Code cannot be publicly shared due to institutional restrictions; limited access may be provided upon reasonable request where permitted."
+      ]
+    },
+    {
+      "question_id": "rl-006",
+      "question": "What four theoretical assumptions are required for PCMCI causal discovery to be sound and complete in Meli (2024)?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "515c32de-cd1d-4180-b532-ccb8b84707ef"
+      ],
+      "relevant_page_numbers": [
+        2
+      ],
+      "relevance_grade": 3,
+      "question_category": "factual",
+      "expected_answer": "PCMCI requires four assumptions: (1) Causal sufficiency, (2) Causal Markov condition, (3) Faithfulness, and (4) Causal stationarity.",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Assumption 1 (Causal sufficiency). Consider Xi, Xj \u2208X. Any causal parent of them is in X.",
+        "Assumption 2 (Causal Markov condition). If Xi is a causal parent for Xj, then the parents of Xi are not parents of Xj. Assumption 3 (Faithfulness). The causal model of X contains all causal parents following causal Markov condition. Assumption 4 (Causal stationarity). If xi t\u2212\u03c4 is a causal parent of xj t, this holds \u2200t \u2264T."
+      ]
+    },
+    {
+      "question_id": "rl-007",
+      "question": "What benchmark datasets, sensor counts, and attack types are used to validate Meli (2024)?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "c1b33c44-b592-4044-a217-d5988ae23cf7",
+        "a6cf4874-85fd-45df-bf6c-513b0093e726",
+        "ae9b21ff-4a0d-4292-a8c2-ac825f820a4a"
+      ],
+      "relevant_page_numbers": [
+        3,
+        4
+      ],
+      "relevance_grade": 3,
+      "question_category": "dataset_identification",
+      "expected_answer": "Meli (2024) evaluates two datasets: (1) SWaT (6-stage water filtration plant, 51 physical variables, 7 days normal + 4 days attack recordings) and (2) the SoftBank Pepper humanoid robot dataset (256 sensor readings, 14,000 nominal time points and 4,244 attack time points across 3 attack types: LED, Joints, and Weights [remote control of wheels]).",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "It is a 6-stage process, characterized by 51 physical variables representing actuators (e.g., pumps and valves) and sensors (e.g., pressure and flow meters).",
+        "The dataset consists of 256 sensor readings, including the kinematic state of joints and wheels, accelerometers, LED and laser configurations for perception and communication. Specifically, 14000 time points are collected under nominal behavior, while 4244 time points are recorded under the effect of 3 different cyberphysical attacks: \u2022 LED, i.e., pseudo-random remote activation of LEDs;",
+        "\u2022 Joints, i.e., remote control of joints;",
+        "Weights, i.e., remote control of wheels."
+      ]
+    },
+    {
+      "question_id": "rl-008",
+      "question": "How does Meli's online anomaly detection algorithm compute causal coefficients during execution and determine broken causal links?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "f59e54e5-d07f-4380-bde6-295c7a9d0e09",
+        "736b1fe6-909b-4db4-9efc-20b49ba3de8f"
+      ],
+      "relevant_page_numbers": [
+        2,
+        3
+      ],
+      "relevance_grade": 3,
+      "question_category": "methodology_identification",
+      "expected_answer": "Assuming linear dependency, Meli learns nominal Pearson correlation coefficients c^n_{ij\tau} via PCMCI (keeping links above the mean). Online, at multiples of the subsampling interval ts, least squares estimates live coefficients c^{a,t}_{ij\tau} and raises an anomaly alarm when |c^{a,t}_{ij\tau} - c^n_{ij\tau}| exceeds the 2-norm normal-error threshold e_bar_{ij\tau}.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "to measure CMI we assume linear dependency between variables and their parents. Hence, computing Equation (1) resorts to finding Pearson correlation coefficient cn i,j,\u03c4 between Xj and its parent Xi with delay \u03c4.",
+        "We then compute Pearson coefficients between xj t and all lagged variables such that cn ij\u03c4 \u22600 (Lines 20-27). This results in a new matrix of coefficients Ca t = {cat ij\u03c4}, acquired from the stream of time series in Xa t . We then compare Ca t vs. Cn, computing the error \u00bb\u00bb\u00bb\u00bb\u00bbcat ij\u03c4 \u2212cn ij\u03c4 \u00bb\u00bb\u00bb\u00bb\u00bb. Whenever this error is greater than a predefined threshold \u0304e, it means that the causal link between Xj and Xi with delay \u03c4 is broken, and an anomaly alarm is raised"
+      ]
+    },
+    {
+      "question_id": "rl-009",
+      "question": "What Precision, Recall, F1-score, PCMCI discovery time, and online per-iteration execution time did Meli's causal discovery method achieve on SWaT and Pepper?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "266f77eb-7c00-4a27-a068-309d6ed35e0c",
+        "ed08dd0d-9ef1-4e5b-939e-8ec8c9d5a0e8"
+      ],
+      "relevant_page_numbers": [
+        4,
+        5
+      ],
+      "relevance_grade": 3,
+      "question_category": "numerical_result",
+      "expected_answer": "On SWaT, it achieved 100% Precision, 100% Recall, and 100% F1 with ~25 s PCMCI discovery time. On Pepper, it achieved 66% Precision, 92% Recall, and 77% F1 with ~320 s discovery time. Online iteration runtime was 1 +/- 4 ms.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "we use PCMCI to identify a normal causal model for Pepper within \u2248320 s, and for SWAT within \u2248 25 s.",
+        "TABLE II: Quantitative results of OUAD in percentages (best). Following [9], RNN and TCN for SWAT are preceded by principal component filtration for better results. SWAT Pepper Pr Rec F1 Pr Rec F1 Ours 100 100 100 66 92 77",
+        "The average and standard deviation of the computational time required by Algorithm 1 at each online iteration (Lines 17-30) is 1 \u00b1 4 ms."
+      ]
+    },
+    {
+      "question_id": "rl-010",
+      "question": "Why were SWaT attacks shorter than ~3 minutes excluded in Meli (2024), and what methodological limitations or future improvements are stated?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "c1b33c44-b592-4044-a217-d5988ae23cf7",
+        "69547a8b-c4f0-4101-9ff6-2e010134c439"
+      ],
+      "relevant_page_numbers": [
+        3,
+        6
+      ],
+      "relevance_grade": 2,
+      "question_category": "limitations",
+      "expected_answer": "Subsampling based on the dominant frequency component set SWaT's sampling interval to ~3 min, forcing exclusion of shorter attacks. The paper also assumes linear Gaussian causal dependencies, cannot visualize Pepper's 243-variable causal graph due to scale, and notes nonlinear causal structures and hyperparameter sensitivity of threshold e_bar require future study.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "it turns out that an adequate sampling time for SWAT dataset is \u22483 min; therefore, in this paper we only evaluate attacks lasting longer than this time lapse",
+        "Moreover, we will investigate more complex (e.g., non-linear or nonanalytical) causal structures, and perform a more extended hyperparameter analysis (e.g., on alarm threshold \u0304e)."
+      ]
+    },
+    {
+      "question_id": "rl-011",
+      "question": "Why did Pinto et al. (2024) deliberately retain zero/low-variance features and highly correlated variables (such as P501 and UV401) in SWaT preprocessing?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "1cc332c8-23d7-4337-af14-2329c3f84b4b",
+        "5ee267d4-256f-4348-b98d-35a103f99068"
+      ],
+      "relevant_page_numbers": [
+        7,
+        16
+      ],
+      "relevance_grade": 3,
+      "question_category": "factual",
+      "expected_answer": "From a cybersecurity perspective, any physical sensor or actuator\u2014even low-variance, distribution-shifted, or 99.99%-correlated features like P501 and UV401\u2014can become a distinct attack surface and therefore must not be excluded.",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Although a common practice is to eliminate features with zero or low variance in the training set, this work chooses to retain them. From a cybersecurity perspective, all features can potentially become attack surfaces.",
+        "To ensure comprehensive coverage of potential attack surfaces in physical systems, all available features were used for training. This included categorical features, those with low variance, differing distributions between training and test datasets, and highly correlated features like P501 and UV401, which have a 99.99% correlation."
+      ]
+    },
+    {
+      "question_id": "rl-012",
+      "question": "Which ten datasets did Pinto et al. (2024) review before selecting SWaT, and what are the normal and attack sample counts of SWaT A2?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+        "9669c420-c210-46e0-94ac-90d88d5b69e2",
+        "1cc332c8-23d7-4337-af14-2329c3f84b4b"
+      ],
+      "relevant_page_numbers": [
+        5,
+        7
+      ],
+      "relevance_grade": 3,
+      "question_category": "dataset_identification",
+      "expected_answer": "They evaluated NGIDS-DS, TON IoT, MQTT-IOT-IDS, X-IIoTID, Edge-IIoTset, NF-UQ-NIDS-v2, MedBIoT, SWaT, WADI, and HAI. They selected SWaT A2 (51 features: 25 sensors, 26 actuators), which has 495,000 normal samples and 449,919 attack samples (with the first 6 hours / 98,200 additional stabilization samples removed during preprocessing).",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Analysis and evaluations were conducted on a total of ten (10) datasets. The evaluated datasets were as follows: NGIDS-DS [20], TON IoT [21], MQTT-IOT-IDS [22], X-IIoTID [23], Edge-IIoTset [24], NF-UQ-NIDS-v2 [25], MedBIoT [26], SWAT [27], WADI,1 HAI Security Dataset [28].",
+        "The A2 version of SWAT is a high-frequency time-series dataset containing 51 features 25 sensors and 26 actuators. It comprises 449,919 samples collected during 4 days of",
+        "attacks and 495,000 samples representing normal plant operation. According to the official documentation, the first six hours of traffic were excluded"
+      ]
+    },
+    {
+      "question_id": "rl-013",
+      "question": "How are the 115 input features constructed for the VAE-LSTM model in Pinto et al. (2024), and how is its total loss computed?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "2aa16110-74df-402c-a7af-be82a3e5db3f",
+        "146d5776-ce27-4f62-9572-07f71e8cd18a"
+      ],
+      "relevant_page_numbers": [
+        10,
+        14
+      ],
+      "relevance_grade": 3,
+      "question_category": "methodology_identification",
+      "expected_answer": "The 115 features combine 51 original SWaT features, 40 Rolling Window Statistics Features (mean, median, std, max, min over 120s windows on 8 seasonal sensors), and 15 Time-shifted Features (10s, 20s, 30s lags). The VAE loss is `0.5 * reconstruction_loss + 0.5 * KL_loss`.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Crucially, VAEs implement an anomaly detection mechanism based on the total loss, which combines reconstruction loss and the Kullback\u2013Leibler (KL) divergence, using the formula:total_loss = 0.5 \u00d7 reconstruction_ loss + 0.5 \u00d7 KL_loss",
+        "Create Rolling Window Statistics Features (RWSF) to smooth data and reduce noise by calculating mean, median, standard deviation, maximum, and minimum values with a window of 120 s - Create Time-shifted Features (TF) to capture temporal dependencies by applying lags of 10, 20, and 30 s - Combine the preprocessed features: - 51 original features - 40 RWSF features - 15 TF features - The resulting dataset comprises a total of 115 features"
+      ]
+    },
+    {
+      "question_id": "rl-014",
+      "question": "What AUC, Precision, Recall, F1-score, training/testing durations, and detected scenario count did VAE-LSTM (115) achieve in Pinto et al. (2024)?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "d221e9cd-8373-4c64-b6ef-5d427d6968e1",
+        "d587022f-b50d-406e-832b-9d4f9b88041f",
+        "841eff44-ff84-40b9-a966-582d2fbf9611"
+      ],
+      "relevant_page_numbers": [
+        13,
+        14,
+        16
+      ],
+      "relevance_grade": 3,
+      "question_category": "numerical_result",
+      "expected_answer": "VAE-LSTM (115) achieved AUC 0.87, Precision 0.70, Recall 0.78, F1-score 0.74 (40,490 TP, 373,566 TN, 17,034 FP, 11,403 FN), detected 23 out of 26 effective SWaT attack scenarios (4 partially), and ran in 21m 51s CPU train time (16m 36s wall) and 4m 14s CPU test time (3m 52s wall).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "VAE-LSTM (115) 0.87 40,490 373,566 17,034 11,403 0.70 0.78 0.74",
+        "This model significantly enhances the capability to detect cyberattacks, successfully identifying 23 out of 26 attack scenarios. It also improves the consistency of detection, with only 4 scenarios being partially detected\u2014specifically, attacks number 2, 3, 17, and 26.",
+        "VAE-LSTM-115 CPU times: user 21 min 21 s, sys: 30.3 s, total: 21 min 51 s Wall time: 16 min 36 s CPU times: user 4 min 10 s, sys: 3.8 s, total: 4 min 14 s Wall time: 3 min 52 s"
+      ]
+    },
+    {
+      "question_id": "rl-015",
+      "question": "What limitations does Pinto et al. (2024) note regarding official SWaT attack labels and relying solely on physical sensor data?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "f9aadb87-0e50-479d-8c67-c207f4ec3f42",
+        "f1e72feb-bfda-416f-8486-d475944167dc"
+      ],
+      "relevant_page_numbers": [
+        11,
+        17
+      ],
+      "relevance_grade": 3,
+      "question_category": "limitations",
+      "expected_answer": "Official SWaT labels only mark attack start/end timestamps rather than delayed physical onset or post-attack stabilization periods (such as scenario 6 taking 2 hours to show physical impact). In addition, relying solely on physical sensor/actuator data misses network-only threats like DDoS or malware communications, motivating future multimodal fusion.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "the original labeling may not be entirely accurate, as it was based solely on the start and end times of attacks, without considering several important factors. First, it is possible for an attack to begin without immediately impacting the plant\u2019s operations; some attacks may take hours before their effects become apparent. Second, the impact of an attack may persist even after the attack itself has ceased.",
+        "relying solely on anomaly detection based on physical system data is not sufficient. To gain a more holistic view of security, it is crucial to incorporate network information. This will be a focus of future research."
+      ]
+    },
+    {
+      "question_id": "rl-016",
+      "question": "How do the LSTM generator and discriminator work together in Siddique et al.'s GAN-LSTM IDS to mitigate class imbalance in CPS datasets?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "6751b133-8982-4ff6-a6b5-efdfaeb6316b",
+        "13cfda07-4d4a-416f-b0c2-d2d6b083f2ce"
+      ],
+      "relevant_page_numbers": [
+        7,
+        8
+      ],
+      "relevance_grade": 3,
+      "question_category": "factual",
+      "expected_answer": "Trained using an adversarial minimax objective, the LSTM-based generator takes latent noise to synthesize temporally coherent sequences resembling rare/normal patterns while the LSTM-based discriminator distinguishes genuine from synthetic traffic, enriching minority-class representation and improving rare attack sensitivity.",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "During training, the generator receives random noise vectors as input and generates synthetic data samples that mimic the distribution of the mi nority (rare) attack classes.",
+        "The integration of LSTM within a GAN framework further enhances detection robustness. The generator leverages LSTM\u2019s temporal learning capabilities to synthesize realistic attack sequences"
+      ]
+    },
+    {
+      "question_id": "rl-017",
+      "question": "What feature counts, total instances, training/testing sample splits, and collection durations are reported for SWaT and WADI in Siddique et al. (2025)?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "784d24c1-60bb-4445-8242-187d513760c7",
+        "c89627b1-02d8-414c-8e7f-9f17a451c931"
+      ],
+      "relevant_page_numbers": [
+        5
+      ],
+      "relevance_grade": 3,
+      "question_category": "dataset_identification",
+      "expected_answer": "SWaT spans 11 days (7 normal, 4 attacks) with 52 features and 946,720 total instances (496,801 training; 449,919 testing). WADI spans 16 days (14 normal, 2 attacks) with 129 features and 627,952 total instances (455,151 training; 172,801 testing).",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "The dataset was collected over 11 consecutive days, where the system operated under normal conditions for the first seven days. In the remaining four days, intentional cyberattacks were introduced",
+        "The dataset spans 16 days, with 14 days of normal op erations followed by two days where cyberattacks were deliberately executed.",
+        "Table 1 Summary of the datasets. Dataset Features Total Instances Training Set Testing Set SWaT 52 946,720 496,801 449,919 WADI 129 627,952 455,151 172,801"
+      ]
+    },
+    {
+      "question_id": "rl-018",
+      "question": "How is Siddique et al.'s hybrid anomaly score (AD Loss) computed, and what key training parameters (sequence length, latent dimension, lambda, threshold tau) were used for SWaT and WADI?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "e3fe5a68-f5b1-4a93-8666-2c2990c4b8da",
+        "80a8e7d4-1705-4041-84f8-f796a0dc8714"
+      ],
+      "relevant_page_numbers": [
+        9
+      ],
+      "relevance_grade": 3,
+      "question_category": "methodology_identification",
+      "expected_answer": "`AD Loss = lambda * Res(X) + (1 - lambda) * D(X)`, and BCE loss against 1 is compared to threshold `tau`. Both datasets used latent dimension 15, sequence length 30, batch size 500, 50 epochs, 3-layer generator LSTM (hidden 100), 1-layer discriminator LSTM (hidden 100), `lambda=0.1`, Adam `lr=1e-3`, with `tau=0.49` (SWaT) and `tau=0.65` (WADI).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "AD Loss = \u03bb Res(X) + (1 \u2212 \u03bb) D(X)",
+        "Table 5 Experiment parameters for training and testing for both datasets. Parameters SWaT WADI Latent Dimension 15 15 Sequence of Length 30 30 Batch Size 500 500 Number of Epoch 50 50 Generator LSTM hidden dimension 100 100 Generator LSTM Layer 3 3 Discriminator LSTM hidden dimension 100 100 Discriminator LSTM Layer 1 1 Generator Round 3 3 discriminator Round 1 1 Hyperparameter, \u03bb 0.1 0.1 Threshold, \u03c4 0.49 0.65"
+      ]
+    },
+    {
+      "question_id": "rl-019",
+      "question": "What Accuracy, Precision, Recall, and F1-score did GAN-LSTM achieve on SWaT and WADI in Table 7 / Table 8 of Siddique et al. (2025)?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "773eb532-cc04-47f7-948a-950c238f27c6",
+        "a75a08de-b99d-4295-8717-a178c9cb8a12"
+      ],
+      "relevant_page_numbers": [
+        11,
+        14
+      ],
+      "relevance_grade": 3,
+      "question_category": "numerical_result",
+      "expected_answer": "On SWaT, GAN-LSTM achieved Accuracy 0.87 (87%), Precision 0.93 (93%), Recall 0.99 (99%), and F1-Score 0.91 (91%). On WADI, it achieved Accuracy 0.91 (91%), Precision 0.97 (97%), Recall 0.75 (75%), and F1-Score 0.82 (82%).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Table 7 Performance metrics result for both SWaT and WADI dataset. Dataset Accuracy Precision Recall F1-Score SWaT 0.87 0.93 0.99 0.91 WADI 0.91 0.97 0.75 0.82",
+        "Table 8 Comparison of This Research and the MAD-GAN. Dataset Paper Accuracy Precision Recall F1-Score SWaT MAD-GAN [14] \u2013 0.98 0.63 0.77 This Paper 0.87 0.93 0.99 0.91 WADI MAD-GAN [14] \u2013 0.41 0.33 0.37 This Paper 0.91 0.97 0.75 0.82"
+      ]
+    },
+    {
+      "question_id": "rl-020",
+      "question": "What limitations and real-world deployment challenges (such as inference latency and PLC hardware limits) does Siddique et al. (2025) report?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "8bf1c54e-f915-4514-ad61-126425f8c69c",
+        "3fb8e28e-660b-4fc0-9db4-cf68fc73bddf"
+      ],
+      "relevant_page_numbers": [
+        15
+      ],
+      "relevance_grade": 3,
+      "question_category": "limitations",
+      "expected_answer": "Limitations include lower recall on complex WADI attacks (75%), a static threshold tau despite overlapping WADI anomaly scores, high adversarial training cost, hyperparameter sensitivity/mode collapse, overfitting risk, 50-200 ms potential inference latency exceeding sub-100 ms plant needs, and PLC/RTU limits (<2 GB RAM, no GPUs).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Fixed Anomaly Detection Threshold may not be Optimal: The model uses a static anomaly detection threshold (\u03c4), which works well in SWaT but is less effective in WADI.",
+        "50\u2013200 ms inference delays (depending on hardware) that may not meet sub-100 ms requirements for time-critical CPS like power grids or chemical plants.",
+        "have limited memory (<2GB RAM) and lack GPU support, making direct deployment challenging."
+      ]
+    },
+    {
+      "question_id": "rl-021",
+      "question": "How are the Latent Correlation Matrix (LCM) and Latent Correlation Vector (LCV) constructed from sliding windows in Birihanu & Lend\u00e1k (2025)?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "6d7ff0e6-21a0-4a49-b7ac-29b5a1a0e3ce",
+        "544a1ff1-ce39-4814-9a35-edbc3f756bc9",
+        "4d067aca-80fd-4140-9e5c-7cf48f39899a"
+      ],
+      "relevant_page_numbers": [
+        4,
+        8
+      ],
+      "relevance_grade": 3,
+      "question_category": "factual",
+      "expected_answer": "Each window segmented via LSTM-AE produces an N x N pairwise Pearson/Spearman correlation matrix (LCM) across parameters; taking its strict upper triangle (excluding diagonal and redundant lower triangle) and flattening it yields the Latent Correlation Vector (LCV) for that window.",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "First, the output of LSTM-AE is created as different windows and is then input to LCM in the form of a matrix. We utilized the notation of LCM with N parameters, represented as LCM = r_i_j_N_N. Here, the element r_i_j signifies the latent correlation between the i-th and j-th parameters.",
+        "Once the LCM is calculated, it is squeezed into LCVs, denoted as ri = {r_1_2, r_1_3, ..., r_N \u22121_N}.",
+        "We achieved this by utilizing the upper triangle of the correlation matrix (excluding redundant diagonal and lower portions) and flattening it into a vector called Latent Correlation Vectors (LCVs)."
+      ]
+    },
+    {
+      "question_id": "rl-022",
+      "question": "What three ICS datasets are evaluated by Birihanu & Lend\u00e1k (2025), and what dataset sizes/feature counts are used in Experiments 1\u20133?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "ef2b87c3-a2ec-4c32-beb9-0303023d35ab",
+        "b7724eb5-0a8e-473c-abac-1534ea5ee5ad",
+        "0dfef372-6d73-4bea-b051-b7bbf280fb11"
+      ],
+      "relevant_page_numbers": [
+        6,
+        7
+      ],
+      "relevance_grade": 3,
+      "question_category": "dataset_identification",
+      "expected_answer": "They evaluate SWaT (946,719 combined; 495,000 samples, 53 features in Exp 1), HIL-HAI (995,404 combined; 309,601 samples, 54 features in Exp 2), and IoT-Modbus (287,156 combined; 222,856 samples, 6 features in Exp 3).",
+      "difficulty": "easy",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "The proposed model combined the normal and attack records for each dataset, resulting in 946,719 records for the SWaT dataset, 995,404 records for the HAI dataset, and 287,156 records for the IoT Modbus dataset.",
+        "Experiment 1 The SWaT dataset presented a significant challenge due to its large size. This dataset contained a massive volume of data points (495,000 samples) with a high number of features (53).",
+        "Experiment 2 The HIL-HAI dataset",
+        "This dataset contained a total of 309,601 samples, each with a significant number",
+        "of features (54).",
+        "Experiment 3 The experiment utilized the IOT-Modbus dataset, containing 222,856 samples with 6 features each."
+      ]
+    },
+    {
+      "question_id": "rl-023",
+      "question": "How do the alpha and epsilon thresholds differ in Birihanu & Lend\u00e1k's MGD anomaly detection module, and why was Pearson correlation chosen over Spearman?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "02c3a619-3f7e-407a-bde7-b79664344583",
+        "ccb19608-f736-40f4-8c3a-840dcfc45768",
+        "ca8fd9a2-c735-4b9b-852c-8996d83b9311"
+      ],
+      "relevant_page_numbers": [
+        5,
+        8,
+        10
+      ],
+      "relevance_grade": 3,
+      "question_category": "methodology_identification",
+      "expected_answer": "The alpha threshold checks whether all window LCV correlation values stay within MGD confidence bounds, whereas epsilon compares the MGD log-PDF against a threshold; alpha outperformed epsilon by directly reflecting confidence intervals. Pearson correlation (threshold 0.7) outperformed Spearman because it captures linear operational relationships better.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Using Alpha Threshold: Each window LCV is processed as follows: (1) If all LCV correlation values are within the confidence bounds, the window is classified as normal (label 0). (2) Otherwise, the window is flagged as anomalous (label 1). \u2022 Using Epsilon Threshold: it utilizes a pre-built MGD model to calculate the log probability density function of the extracted window data.",
+        "Our experiments demonstrated that alpha is more effective. This is because, for confidence intervals in",
+        "The results show that Pearson correlation is more effective in anomaly detection for the proposed method, as it captures linear relationships and underlying patterns better, while Spearman correlation, which deals with monotonic relationships, is less effective."
+      ]
+    },
+    {
+      "question_id": "rl-024",
+      "question": "In Birihanu & Lend\u00e1k (2025) Table 1, what optimal window size and Precision/Recall/F1/AUC metrics were achieved on SWaT, HIL-HAI, and IoT-Modbus?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "a30a3534-d6b4-42ee-981c-90e94f3277b0"
+      ],
+      "relevant_page_numbers": [
+        8
+      ],
+      "relevance_grade": 3,
+      "question_category": "numerical_result",
+      "expected_answer": "In Table 1, best performance was at window 128 on SWaT 2015 (Precision 0.96, Recall 0.78, F1 0.84, AUC 0.78), window 256 on HIL-HAI 20.7 (Precision 0.96, Recall 0.77, F1 0.87, AUC 0.58; highest AUC 0.76 at window 512), and window 256 on IoT_Modbus (Precision 0.52, Recall 0.58, F1 0.53, AUC 0.57).",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "SWat 2015 8 0.54 0.50 0.11 0.50 16 0.51 0.50 0.12 0.50 32 0.64 0.68 0.65 0.69 64 0.93 0.78 0.83 0.77 128 0.96 0.78 0.84 0.78 256 0.96 0.77 0.83 0.76 512 0.94 0.75 0.81 0.75 HIL-HAI 20.7 8 0.53 0.57 0.53 0.56 16 0.53 0.59 0.54 0.60 32 0.54 0.57 0.55 0.58 64 0.57 0.60 0.58 0.60 128 0.61 0.64 0.62 0.63 256 0.96 0.77 0.87 0.58 512 0.79 0.72 0.75 0.76 IoT_Modbus",
+        "256 0.52 0.58 0.53 0.57"
+      ]
+    },
+    {
+      "question_id": "rl-025",
+      "question": "What limitations regarding MGD Gaussian assumptions, offline batch processing, and testbed domain validation does Birihanu & Lend\u00e1k (2025) report?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "65644947-8a94-4237-a8ca-46c7b5492afb",
+        "7c5dc97a-4c37-4d67-971c-6bb4dd851cb3",
+        "751551f7-180c-4421-aa39-c60c4b97f793"
+      ],
+      "relevant_page_numbers": [
+        11,
+        12
+      ],
+      "relevance_grade": 3,
+      "question_category": "limitations",
+      "expected_answer": "The method achieves lower recall/F1 than OC-SVM and IF due to its MGD Gaussian assumption, operates only offline on batch data (missing point anomalies without multi-variable correlation shifts), and lacked validation from testbed domain engineers.",
+      "difficulty": "medium",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "In addition, our proposed method, based on the Multivariate Gaussian Distribution, shows lower recall and F1 scores than One-Class SVM (OC-SVM) and Isolation Forest (IF) due to its reliance on Gaussian assumptions.",
+        "However, in this study, we were unable to further validate the suggestions for the proposed model from the end users and domain engineers directly involved in testbed development.",
+        "This analysis, designed for offline applications, operates on batch data to identify features responsible for anomalies in the ICS testbed."
+      ]
+    },
+    {
+      "question_id": "rl-026",
+      "question": "In Erkek & Irmak (2026), how do the five fault-injection scenarios in Table 2 connect to the SHAP attributions computed for the weighted voting ensemble on anomalous data?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7"
+      ],
+      "relevant_chunk_ids": [
+        "7469f9fe-bf24-40eb-acc0-c31469727091",
+        "1616b576-3cf0-4794-a3a2-71e0a16924e5"
+      ],
+      "relevant_page_numbers": [
+        12,
+        13
+      ],
+      "relevance_grade": 3,
+      "question_category": "multi_hop",
+      "expected_answer": "Table 2 injects faults directly into Nozzle-1 position (S1, S4), Efficiency (S2), Nozzle-2 position (S3), and Inlet pressure (S5). While individual detectors like Elliptic Envelope and LOF place heavy SHAP weight directly on Nozzle-1 (40.74% for EE; 22.02% for LOF) and Nozzle-2, downstream physical coupling shifts the weighted voting ensemble's top SHAP attributions to mechanical power (42.46%) and reservoir height (26.42%), with inlet pressure at 4.91%.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Table 2 Injected anomaly scenarios used in the external test period Scenario Time window Manipulated variable Injected value S1 2025-05-27 19:55\u201320:12 Nozzle-1 position 10 S2 2025-05-27 20:30\u201320:33 Efficiency 15 S3 2025-05-27 20:33\u201320:48 Nozzle-2 position 15 S4 2025-05-27 21:02\u201321:38 Nozzle-1 position 15 S5 2025-05-27 21:39\u201323:04 Inlet pressure 20",
+        "In the EE model, the most prominent parameters with anomalies have been nozzle 1 (2,010,041; 40.74%), nozzle 2 (1,172,509; 23.77%), and water flow rate (854,831; 17.33%).",
+        "In the ensemble structure, the most prominent parameters in anomalies have been mechanical power (6.35%; 42.46%) and reservoir height (3.95%; 26.42%)"
+      ]
+    },
+    {
+      "question_id": "rl-027",
+      "question": "In Meli (2024), how do the normal causal stages discovered by PCMCI on SWaT explain why attacking DPIT-301 (Attack 8) and P-101/LIT-301 (Attack 26) triggers broken causal links on FIT-401?",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154"
+      ],
+      "relevant_chunk_ids": [
+        "266f77eb-7c00-4a27-a068-309d6ed35e0c",
+        "ed08dd0d-9ef1-4e5b-939e-8ec8c9d5a0e8",
+        "df08b211-328c-4123-af35-c921bf8b96fd"
+      ],
+      "relevant_page_numbers": [
+        4,
+        5
+      ],
+      "relevance_grade": 3,
+      "question_category": "multi_hop",
+      "expected_answer": "PCMCI discovers sequential causal links from stage X-1 to stage X across SWaT's 6 stages (33/51 variables). In Attack 8, manipulating DPIT-301 alters tank 4, breaking the causal link between FIT-401 (stage 4) and stage 5 reverse-osmosis pressure sensors. In Attack 26, manipulating LIT-301 and P-101 breaks dependencies between stage 3 pump P-301 and downstream reverse-osmosis stages 4-5 (including FIT-401 and PIT-503).",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "We notice that variables of a generic stage X are connected and caused by variables at stage X \u22121, which represents the sequence between stages depicted in Figure 1c.",
+        "in case of anomaly 8, we identify an anomaly on FIT-401 (flow sensor for tank 4). Indeed, as described in Table I, the anomaly on DPIT-301 sensor alters the behavior of tank 4. In particular, the causal",
+        "connection between FIT-401 and the pressure sensors at stage 5 is broken. In fact, stages 4 and 5 are tightly connected, both concerning the reverse osmosis phase to remove impurities from water. In case of anomaly 26, affecting both stages 1 and 3, our algorithm captures an alteration in the dependency between stage 4 (flow sensor FIT-401 for tank 4) and actuator P-301 at stage 3, which pumps water to the reverse osmosis unit and is affected by the tank level sensor LIT-301"
+      ]
+    },
+    {
+      "question_id": "rl-028",
+      "question": "In Pinto et al. (2024), why were only 26 of the 41 SWaT attacks treated as detectable targets, and how did attack scenario 6 illustrate delayed cascading physical impact?",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5"
+      ],
+      "relevant_chunk_ids": [
+        "9669c420-c210-46e0-94ac-90d88d5b69e2",
+        "dc329de6-2801-4e35-ac2f-faf82a1f3400",
+        "0b841468-7073-477f-bf13-3c25541275fc"
+      ],
+      "relevant_page_numbers": [
+        5,
+        14,
+        16
+      ],
+      "relevance_grade": 3,
+      "question_category": "multi_hop",
+      "expected_answer": "Of the 41 SWaT attacks, 15 were non-physical/unobservable or failed: 5 had no physical impact (5, 9, 12, 15, 18), 1 lacked dataset valve info (4), 2 had no/minimal impact (24, 34), 3 were unsuccessful (13, 14, 29), and 4 targeted unused chemical sensors with malfunctions preventing propagation (6, 19, 20, 38), leaving 26 attacks. Attack 6 demonstrated delayed effects\u2014its real physical impact surfaced two hours after the attack window, cascading into subsequent scenarios and distorting timestamp-based labels.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "However, five attacks (attacks number 5, 9, 12, 15, and 18) had no physical impact. Attack number 4, targeting a motorized valve named MV-504, could not be analyzed as information about this valve was not included in the official dataset. Moreover, specific attacks, such as attacks numbered 24 and 34, had either no or minimal impact on system performance. Additionally, attacks numbered 13, 14, and 29 were unsuccessful. Finally, cyberattacks 6, 19, 20, and 38 targeted unused chemical sensors. Although these attacks were expected to impact other sensors, various malfunctions prevented this from occurring, thereby hindering the detection of these cyberattacks. Thus, there are a total of 26 attacks to be detected.",
+        "scenarios such as number 6, which, according to SWAT developers, had an impact that became apparent two hours post-attack\u2014a period during which additional attacks were launched.",
+        "For instance, in attack scenario number 6, the real impact on physical systems was two hours after the official start time, causing an additional cascading effect over other attack scenarios that were launched at that time."
+      ]
+    },
+    {
+      "question_id": "rl-029",
+      "question": "In Siddique et al. (2025), how do WADI's dataset complexity, threshold configuration (tau), and anomaly score distributions explain why WADI achieves higher precision (97%) but much lower recall (75%) than SWaT (93% precision, 99% recall)?",
+      "relevant_document_ids": [
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "8ed87a6c-1aa1-474a-b934-c5951ce91f91",
+        "80a8e7d4-1705-4041-84f8-f796a0dc8714",
+        "b3ea86a6-8b55-422a-9878-7604b75f2b83"
+      ],
+      "relevant_page_numbers": [
+        5,
+        9,
+        14
+      ],
+      "relevance_grade": 3,
+      "question_category": "multi_hop",
+      "expected_answer": "SWaT features abrupt, localized attacks producing cleanly separated anomaly scores, allowing static tau=0.49 to reach 99% recall and 93% precision. WADI contains 129 interconnected features and gradual, stealthy attacks that blend with normal fluctuations, causing significant score overlap below the higher static threshold tau=0.65; this suppresses false positives (97% precision) while missing 25% of attacks (75% recall).",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "SWaT primarily features abrupt and localized attacks, such as a sudden valve closure or pump stoppage, which result in immediate and observable deviations from expected behaviour.",
+        "Threshold, \u03c4 0.49 0.65",
+        "Unlike the SWaT dataset, where a clear separation exists, the WADI dataset shows a significant overlap between normal and attack samples."
+      ]
+    },
+    {
+      "question_id": "rl-030",
+      "question": "In Birihanu & Lend\u00e1k (2025), how does the LSTM-AE sliding-window segmentation step interact with dataset size/complexity and MGD thresholding to produce different optimal windows across SWaT, HIL-HAI, and IoT-Modbus?",
+      "relevant_document_ids": [
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "f38431cb-73f2-4a99-b502-5d0a5fdc1dab",
+        "b7724eb5-0a8e-473c-abac-1534ea5ee5ad",
+        "20b96ec4-2c42-4552-b632-6fc9afbfd0d9"
+      ],
+      "relevant_page_numbers": [
+        7,
+        9
+      ],
+      "relevance_grade": 3,
+      "question_category": "multi_hop",
+      "expected_answer": "LSTM-AE initially evaluates reconstruction error across candidate windows W={8..512} (finding W=8 lowest in reconstruction error), then sliding windows produce LCVs evaluated with MGD's alpha confidence-bound threshold. Because dataset sample counts and feature dimensionality govern how much temporal context avoids splitting activities or diluting local correlations, SWaT peaked at window 128 (F1 0.84, AUC 0.78) whereas HIL-HAI and IoT-Modbus peaked at window 256.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "We utilized an LSTM-AE to identify the optimal window size, experimenting with various sizes and selecting 8 as the best choice based on the lowest reconstruction error",
+        "these optimal results were achieved with a window size of 128 data points, deviating from the consistent 256 window size observed in other datasets. This highlights the potential influence of dataset size on optimal window selection",
+        "MGDs, alpha directly reflects the confidence level, providing a clear understanding of data uncertainty. While epsilon might be suitable in specific cases, alpha offers a more robust and interpretable framework.",
+        "While a window size of 128 performed best in the first experiment, a window size of 256 yielded the best results in the second and third experiments. These findings imply that the characteristics of a dataset, such as the number of samples and the dimensionality of its features, significantly impact the optimal window size required to achieve a maximized AUC score."
+      ]
+    },
+    {
+      "question_id": "rl-031",
+      "question": "Compare how Erkek & Irmak (2026) and Birihanu & Lend\u00e1k (2025) integrate SHAP for explainable CPS/ICS anomaly detection.",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "8c6bc5f2-47e4-4513-adf5-8fccbf0fffe8",
+        "1616b576-3cf0-4794-a3a2-71e0a16924e5",
+        "34b101d5-99ce-42d3-aca3-1f789479eee9",
+        "7c5dc97a-4c37-4d67-971c-6bb4dd851cb3"
+      ],
+      "relevant_page_numbers": [
+        3,
+        4,
+        12,
+        13
+      ],
+      "relevance_grade": 3,
+      "question_category": "cross_paper_comparison",
+      "expected_answer": "Erkek & Irmak (2026) couple SHAP directly into a digital-twin weighted voting ensemble (comparing anomalous vs normal feature attribution percentages across IF, EE, OCSVM, LOF, and ensemble, where mechanical power 42.46% and reservoir height 26.42% dominate anomalies). Birihanu & Lend\u00e1k (2025) apply model-agnostic SHAP post-development on tabular correlation/MGD inputs across SWaT, HIL-HAI, and IoT-Modbus to rank top-5 root-cause features.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "SHAP is incorporated as an operational interpretation layer tightly coupled to the detection pipeline, enabling feature-level security reasoning and root-cause support rather than post-hoc visualization alone.",
+        "In the ensemble structure, the most prominent parameters in anomalies have been mechanical power (6.35%; 42.46%) and reservoir height (3.95%; 26.42%)",
+        "We have chosen a method called SHAP (SHapley Additive exPlanations) which is model-agnostic. This means it does not care about the inner workings of the model, but instead focuses on the data to explain why the model makes certain predictions.",
+        "Figure 8 illustrates the distribution of SHAP values across all computed data points, highlighting the top five most important features based on their impact."
+      ]
+    },
+    {
+      "question_id": "rl-032",
+      "question": "Compare the anomaly detection performance reported on the SWaT dataset across Meli (2024), Pinto et al. (2024), and Siddique et al. (2025).",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "266f77eb-7c00-4a27-a068-309d6ed35e0c",
+        "d221e9cd-8373-4c64-b6ef-5d427d6968e1",
+        "773eb532-cc04-47f7-948a-950c238f27c6"
+      ],
+      "relevant_page_numbers": [
+        4,
+        11,
+        13
+      ],
+      "relevance_grade": 3,
+      "question_category": "cross_paper_comparison",
+      "expected_answer": "On SWaT, Meli (2024) reports 100% Precision/Recall/F1 via PCMCI causal link monitoring (with 3-min subsampling filtering short attacks, vs 76%/74%/73% F1 for RNN/TCN/TCE). Pinto et al. (2024) evaluate all 26 effective physical-impact attacks with a 115-feature VAE-LSTM achieving 0.70 Precision, 0.78 Recall, 0.74 F1, and 0.87 AUC (outperforming IF 0.66, LOF 0.73, OCSVM 0.49). Siddique et al. (2025) report GAN-LSTM achieving 0.87 Accuracy, 0.93 Precision, 0.99 Recall, and 0.91 F1 on SWaT.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "SWAT Pepper Pr Rec F1 Pr Rec F1 Ours 100 100 100 66 92 77 RNN 96 63 76 84 79 82 TCN 100 59 74 89 73 80 TCE 99 58 73 86 95 90",
+        "LOF 0.83 35,401 381,796 8854 16,492 0.79 0.68 0.73 OCSVM 0.72 27,136 360,255 30,395 24,757 0.47 0.52 0.49 VAN-AUC 0.82 35,804 368,923 21,727 16,089 0.62 0.68 0.65 VAE 0.82 35,912 369,031 21,619 15,981 0.62 0.69 0.65 VAE-LSTM (115) 0.87 40,490 373,566 17,034 11,403 0.70 0.78 0.74",
+        "Dataset Accuracy Precision Recall F1-Score SWaT 0.87 0.93 0.99 0.91"
+      ]
+    },
+    {
+      "question_id": "rl-033",
+      "question": "Compare how Pinto et al. (2024) and Siddique et al. (2025) differ in feature engineering and feature retention when preprocessing the SWaT dataset.",
+      "relevant_document_ids": [
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a"
+      ],
+      "relevant_chunk_ids": [
+        "1cc332c8-23d7-4337-af14-2329c3f84b4b",
+        "0e7d94ff-8abf-482b-a0cd-826799663125",
+        "c89627b1-02d8-414c-8e7f-9f17a451c931",
+        "d2e94857-8295-40cc-baf1-c2a487c281d9"
+      ],
+      "relevant_page_numbers": [
+        5,
+        6,
+        7
+      ],
+      "relevance_grade": 3,
+      "question_category": "cross_paper_comparison",
+      "expected_answer": "Pinto et al. retain all 51 SWaT sensors/actuators (including zero/low-variance and 99.99%-correlated features) so no potential attack surface is dropped, and expand to 115 features using 120s rolling-window stats (40 RWSF) and 10/20/30s lags (15 TF) plus StandardScaler. By contrast, Siddique et al. apply Chi-Square feature ranking (top 44 SWaT features), PCA dimensionality reduction, Min-Max Scaling, and Standard Scaling.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Although a common practice is to eliminate features with zero or low variance in the training set, this work chooses to retain them. From a cybersecurity perspective, all features can potentially become attack surfaces.",
+        "115 features, with 51 being the original features, 40 being RWSF extracted with windows of 120 s, and 15 being TF using lags of 10, 20, and 30 s.",
+        "After chi- square feature ranking, the top 44 features for the SWaT dataset are placed in Table 3 based on the ranking score, and the top 50 features for the WADI dataset are in Table 4, respectively.",
+        "PCA is employed to reduce dimensionality by transforming correlated variables into a smaller set of uncorrelated components"
+      ]
+    },
+    {
+      "question_id": "rl-034",
+      "question": "Contrast how Meli (2024) and Birihanu & Lend\u00e1k (2025) capture inter-variable dependencies in CPS/ICS time series.",
+      "relevant_document_ids": [
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "2ae22ce3-a79e-4b9c-a29d-9db5053305a8",
+        "f59e54e5-d07f-4380-bde6-295c7a9d0e09",
+        "6d7ff0e6-21a0-4a49-b7ac-29b5a1a0e3ce",
+        "544a1ff1-ce39-4814-9a35-edbc3f756bc9"
+      ],
+      "relevant_page_numbers": [
+        1,
+        2,
+        4
+      ],
+      "relevance_grade": 3,
+      "question_category": "cross_paper_comparison",
+      "expected_answer": "Meli (2024) applies PCMCI causal discovery to learn directed, time-lagged causal parent-child links (c^n_{ij\tau} over lags tau <= tau_max) and detects anomalies online by tracking coefficient errors per causal link via least squares (enabling root-cause localization on broken links). Birihanu & Lend\u00e1k (2025) use LSTM-AE to size non-overlapping windows, compute pairwise instantaneous Pearson correlation matrices (LCM, >0.7) flattened into LCVs, and model LCV distributions with a Multivariate Gaussian Distribution (alpha threshold) plus post-hoc SHAP.",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "we use state-of-the-art PCMCI algorithm [15] to learn normal causal links, and propose a novel OUAD algorithm to estimate causal correlation during real-time acquisition of sensor data.",
+        "computing Equation (1) resorts to finding Pearson correlation coefficient cn i,j,\u03c4 between Xj and its parent Xi with delay \u03c4.",
+        "To identify the optimal window size for analysis, we evaluate the reconstruction error of the LSTM- AE model across different window sizes.",
+        "Pearson and Spearman correlations are used to construct the LCM for each window of LSTM-AE.",
+        "Once the LCM is calculated, it is squeezed into LCVs",
+        "To model the latent correlations between features, we constructed a Latent Correlation Probability Model (LCMP) based on a MGD."
+      ]
+    },
+    {
+      "question_id": "rl-035",
+      "question": "Across all five papers, which evaluation datasets are uniquely used in only one paper versus shared across multiple papers?",
+      "relevant_document_ids": [
+        "fedb2d6f-73f3-4783-818e-bdf3e50bd9f7",
+        "f0b3653d-b989-4577-9b6d-0c98a9bf2154",
+        "a3b40c30-2988-4a7f-a8db-c407a76479b5",
+        "5f6ec740-ca0e-4b34-af2a-2412a742e98a",
+        "2801c206-b94a-48af-a17b-6ee72329319a"
+      ],
+      "relevant_chunk_ids": [
+        "6e658f53-39a7-4f37-a2e3-9439a821e7dd",
+        "c1b33c44-b592-4044-a217-d5988ae23cf7",
+        "1c3f05ca-287a-4220-9ee0-02090f2087bf",
+        "297b24b2-064d-461b-adba-57384f4ade91",
+        "7a73de7c-4d99-4fa7-9a11-c94e6d11fe2f"
+      ],
+      "relevant_page_numbers": [
+        3,
+        4,
+        5,
+        6,
+        11
+      ],
+      "relevance_grade": 3,
+      "question_category": "cross_paper_comparison",
+      "expected_answer": "SWaT is shared by 4 of the 5 papers (Meli, Pinto et al., Siddique et al., and Birihanu & Lend\u00e1k). Datasets unique to a single paper are: the hydroelectric power plant digital twin dataset (Erkek & Irmak only), SoftBank Pepper social robot dataset (Meli only), WADI water distribution dataset (Siddique et al. only), and HIL-HAI & IoT-Modbus datasets (Birihanu & Lend\u00e1k only).",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": null,
+      "source_excerpts": [
+        "Thedigitaltwinhasbeendevelopedusingdatacollectedfrom thehydroelectricpowerplantundernominaloperatingconditions.",
+        "namely, the SWAT industrial system and the social robot Pepper.",
+        "The SWAT dataset was selected due to the following reasons",
+        "\u2022 Secure Water Treatment (SWaT) [23] \u2022 Water Distribution (WADI) [23]",
+        "In this study, we used the Secure Water Treatment (SWaT), HIL-based Augmented ICS Security, and IOT-Modbus datasets."
+      ]
+    },
+    {
+      "question_id": "rl-036",
+      "question": "What precision and F1-score does the proposed anomaly detector achieve on the Tennessee Eastman Process (TEP) benchmark in these five papers?",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "relevance_grade": 0,
+      "question_category": "unanswerable",
+      "expected_answer": "",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": "Unanswerable: None of the five papers evaluate the Tennessee Eastman Process (TEP) benchmark; their experimental datasets are the Hydroelectric Power Plant DT, SWaT, Pepper, WADI, HIL-HAI, and IoT-Modbus.",
+      "source_excerpts": []
+    },
+    {
+      "question_id": "rl-037",
+      "question": "What experimental F1-score and recall do Graph Neural Networks (GNNs) or TimesNet achieve compared to GAN-LSTM and MGD in the evaluation tables?",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "relevance_grade": 0,
+      "question_category": "unanswerable",
+      "expected_answer": "",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": "Unanswerable: Siddique et al. (p. 17) mention GNNs/Transformers and Birihanu & Lend\u00e1k (p. 12) mention TimesNet solely as future research directions; no experimental metrics for GNNs, Transformers, or TimesNet exist in the five papers.",
+      "source_excerpts": []
+    },
+    {
+      "question_id": "rl-038",
+      "question": "What detection accuracy and TLS handshake latency are measured on the MQTT-IoT-IDS dataset across these five studies?",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "relevance_grade": 0,
+      "question_category": "unanswerable",
+      "expected_answer": "",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": "Unanswerable: Pinto et al. (p. 5) list MQTT-IOT-IDS [22] only as one of ten candidate datasets considered prior to selecting SWaT; no experiments, accuracy metrics, or TLS measurements are reported on MQTT-IOT-IDS.",
+      "source_excerpts": []
+    },
+    {
+      "question_id": "rl-039",
+      "question": "How does federated learning perform on the WADI dataset compared to centralized GAN-LSTM training in Siddique et al. (2025)?",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "relevance_grade": 0,
+      "question_category": "unanswerable",
+      "expected_answer": "",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": "Unanswerable: Pinto et al. discuss federated learning on vertically partitioned SWaT [17] in Related Work, and Siddique et al. (p. 16) mention federated learning/differential privacy only as conceptual privacy mitigations; no federated learning experiments on WADI are conducted.",
+      "source_excerpts": []
+    },
+    {
+      "question_id": "rl-040",
+      "question": "What monthly cloud GPU deployment cost (in USD) or wattage power consumption is reported for running the hydroelectric digital twin ensemble or VAE-LSTM-115 in production?",
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "relevant_page_numbers": [],
+      "relevance_grade": 0,
+      "question_category": "unanswerable",
+      "expected_answer": "",
+      "difficulty": "hard",
+      "review_status": "UNREVIEWED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "review_notes": "Unanswerable: None of the five papers report financial deployment costs (USD) or electrical wattage measurements for running the models.",
+      "source_excerpts": []
+    }
+  ]
+}
