@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useHealthStatus } from "@/hooks/useHealthStatus";
+import { deriveConnectionStatus } from "@/lib/healthUtils";
 import {
   API_BASE_URL,
   getEmbeddingModels,
@@ -53,7 +54,8 @@ const SEARCH_MODES: Array<{
 ];
 
 export default function SettingsPage() {
-  const { health, loading, error, refresh } = useHealthStatus();
+  const { health, loading, error, waking, refresh } = useHealthStatus();
+  const connection = deriveConnectionStatus({ health, loading, error, waking });
 
   const [preferredStrategy, setPreferredStrategy] = useState<RetrievalStrategy>("hybrid");
   const [showDiagnostics, setShowDiagnostics] = useState(false);
@@ -140,24 +142,8 @@ export default function SettingsPage() {
             title="Workspace Connection"
             description="Status of cloud library storage and AI services"
             action={
-              <Badge
-                tone={
-                  loading
-                    ? "neutral"
-                    : error || !health
-                      ? "danger"
-                      : health.status === "ok"
-                        ? "success"
-                        : "warning"
-                }
-              >
-                {loading
-                  ? "Checking"
-                  : error || !health
-                    ? "Offline"
-                    : health.status === "ok"
-                      ? "Connected"
-                      : "Limited"}
+              <Badge tone={connection.badgeTone}>
+                {connection.label}
               </Badge>
             }
           />
@@ -168,9 +154,21 @@ export default function SettingsPage() {
                 Assistant Service
               </span>
               <span className="flex items-center gap-1.5 font-medium text-slate-900">
-                {health?.status === "ok" ? (
+                {connection.kind === "online" ? (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Ready
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Online
+                  </>
+                ) : connection.kind === "degraded" ? (
+                  <>
+                    <CheckCircle2 className="h-3.5 w-3.5 text-amber-500" /> Degraded (API reachable)
+                  </>
+                ) : connection.kind === "waking" ? (
+                  <>
+                    <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-500" /> Waking up backend...
+                  </>
+                ) : connection.kind === "connecting" ? (
+                  <>
+                    <RefreshCw className="h-3.5 w-3.5 animate-spin text-slate-400" /> Connecting...
                   </>
                 ) : (
                   <>
@@ -198,10 +196,27 @@ export default function SettingsPage() {
               </span>
             </div>
 
-            {error ? (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-800">
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
-                <p>Could not reach the backend server ({error}).</p>
+            {connection.kind === "waking" ? (
+              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-800">
+                <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-amber-600" />
+                <p>
+                  Backend is waking up from inactivity. This can take up to a minute on the
+                  first visit; status will update automatically once ready.
+                </p>
+              </div>
+            ) : connection.kind === "offline" && error ? (
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-rose-800">
+                <div className="flex items-start gap-2">
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                  <p>Could not reach the backend server ({error}).</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={refresh}
+                  className="shrink-0 rounded-md border border-rose-300 bg-white px-2.5 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100"
+                >
+                  Retry
+                </button>
               </div>
             ) : null}
           </CardContent>

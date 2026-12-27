@@ -154,7 +154,7 @@ class Settings(BaseSettings):
     def parse_cors_origins(cls, value: object) -> list[str]:
         """Support either JSON array strings or comma-separated origin lists."""
         if isinstance(value, list):
-            return [str(origin).strip() for origin in value if str(origin).strip()]
+            return [str(origin).strip().rstrip("/") for origin in value if str(origin).strip().rstrip("/")]
         if isinstance(value, str):
             stripped = value.strip()
             if not stripped:
@@ -162,8 +162,16 @@ class Settings(BaseSettings):
             if stripped.startswith("["):
                 parsed = json.loads(stripped)
                 if isinstance(parsed, list):
-                    return [str(origin).strip() for origin in parsed if str(origin).strip()]
-            return [origin.strip() for origin in stripped.split(",") if origin.strip()]
+                    return [
+                        str(origin).strip().rstrip("/")
+                        for origin in parsed
+                        if str(origin).strip().rstrip("/")
+                    ]
+            return [
+                origin.strip().rstrip("/")
+                for origin in stripped.split(",")
+                if origin.strip().rstrip("/")
+            ]
         raise ValueError("CORS_ORIGINS must be a list or comma-separated string.")
 
     @field_validator("LOG_LEVEL")

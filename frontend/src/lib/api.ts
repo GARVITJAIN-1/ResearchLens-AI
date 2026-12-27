@@ -25,11 +25,12 @@ import type {
   EmbeddingServiceStatusResponse,
 } from "../types/embedding";
 import type { HealthResponse } from "../types/health";
+import { normalizeHealthResponse } from "./healthUtils";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") || "http://localhost:8000";
 
-const HEALTH_TIMEOUT_MS = 5000;
+const HEALTH_TIMEOUT_MS = 25000;
 const CHAT_TIMEOUT_MS = 65000;
 
 interface ApiErrorPayload {
@@ -101,7 +102,7 @@ export async function fetchHealthStatus(signal?: AbortSignal): Promise<HealthRes
       throw new Error(`Health check failed with status ${response.status}`);
     }
 
-    return (await response.json()) as HealthResponse;
+    return normalizeHealthResponse(await response.json());
   } catch (err) {
     if ((err as Error).name === "AbortError" && !signal?.aborted) {
       throw new Error("Backend request timed out");

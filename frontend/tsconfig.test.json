@@ -11,6 +11,7 @@
     "src/lib/__tests__/**/*.ts",
     "src/lib/api.ts",
     "src/lib/chatUtils.ts",
+    "src/lib/healthUtils.ts",
     "src/types/**/*.ts"
   ]
 }

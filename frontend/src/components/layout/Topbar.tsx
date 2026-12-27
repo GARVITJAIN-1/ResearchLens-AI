@@ -1,10 +1,11 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS, OPTIONAL_NAV_ITEMS } from "@/components/layout/Sidebar";
 import type { UseHealthStatusResult } from "@/hooks/useHealthStatus";
+import { deriveConnectionStatus } from "@/lib/healthUtils";
 
 interface TopbarProps {
   onOpenMobileMenu: () => void;
@@ -19,23 +20,17 @@ export function Topbar({ onOpenMobileMenu, healthState }: TopbarProps) {
       item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
     ) ?? NAV_ITEMS[0];
 
-  const { health, loading, error } = healthState;
-
-  const statusDotClass = loading
-    ? "bg-slate-400"
-    : error || !health
-      ? "bg-rose-500"
-      : health.status === "ok"
-        ? "bg-emerald-500"
-        : "bg-amber-500";
-
-  const statusLabel = loading
-    ? "Connecting..."
-    : error || !health
-      ? "Offline"
-      : health.status === "ok"
-        ? "Connected"
-        : "Limited";
+  const connection = deriveConnectionStatus(healthState);
+  const statusTooltip =
+    connection.kind === "waking"
+      ? "Render backend is waking up from sleep. This may take up to a minute."
+      : connection.kind === "degraded"
+        ? healthState.health?.database.error || "Backend reachable, dependency degraded"
+        : connection.kind === "offline"
+          ? healthState.error || "Backend server is unreachable"
+          : connection.kind === "connecting"
+            ? "Checking backend availability"
+            : "Backend and cloud database connected";
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -55,13 +50,27 @@ export function Topbar({ onOpenMobileMenu, healthState }: TopbarProps) {
         </div>
       </div>
 
-      <Link
-        href="/settings"
-        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100"
-      >
-        <span className={`h-2 w-2 rounded-full ${statusDotClass}`} />
-        <span>{statusLabel}</span>
-      </Link>
+      <div className="flex items-center gap-2">
+        <Link
+          href="/settings"
+          title={statusTooltip}
+          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100"
+        >
+          <span className={`h-2 w-2 rounded-full ${connection.dotClass}`} />
+          <span>{connection.label}</span>
+        </Link>
+        {connection.kind === "offline" ? (
+          <button
+            type="button"
+            onClick={healthState.refresh}
+            title="Retry backend connection"
+            className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100"
+          >
+            <RefreshCw className="h-3 w-3" />
+            <span className="hidden sm:inline">Retry</span>
+          </button>
+        ) : null}
+      </div>
     </header>
   );
 }

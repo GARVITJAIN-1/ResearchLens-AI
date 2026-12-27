@@ -44,10 +44,10 @@ def test_settings_assembles_postgresql_url_from_components() -> None:
 
 
 def test_settings_parses_comma_separated_cors_origins() -> None:
-    """CORS_ORIGINS accepts both JSON lists and comma-separated strings."""
+    """CORS_ORIGINS accepts both JSON lists and comma-separated strings and strips trailing slashes."""
     settings = Settings(
         _env_file=None,
-        CORS_ORIGINS="http://localhost:3000, https://researchlens.example.com",
+        CORS_ORIGINS="http://localhost:3000/, https://researchlens.example.com/",
     )
 
     assert settings.CORS_ORIGINS == [

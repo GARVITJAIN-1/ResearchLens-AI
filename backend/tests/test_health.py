@@ -66,6 +66,31 @@ def test_cors_headers_allow_local_frontend(client: TestClient) -> None:
     assert response.headers.get("access-control-allow-origin") == "http://localhost:3000"
 
 
+def test_cors_allows_origin_when_configured_with_trailing_slash(test_settings: Settings) -> None:
+    """Trailing slashes in CORS_ORIGINS are normalized so browser Origin headers match cleanly."""
+    normalized_settings = test_settings.model_copy(
+        update={
+            "CORS_ORIGINS": Settings(
+                _env_file=None,
+                CORS_ORIGINS="https://researchlens-ai-zbkv.onrender.com/",
+            ).CORS_ORIGINS
+        }
+    )
+    app = create_app(settings_override=normalized_settings)
+
+    with TestClient(app) as local_client:
+        response = local_client.get(
+            "/api/health",
+            headers={"Origin": "https://researchlens-ai-zbkv.onrender.com"},
+        )
+
+    assert response.status_code == 200
+    assert (
+        response.headers.get("access-control-allow-origin")
+        == "https://researchlens-ai-zbkv.onrender.com"
+    )
+
+
 def test_structured_error_envelope_on_app_error(test_settings: Settings) -> None:
     """AppError subclasses produce the standardized JSON ErrorResponse envelope."""
     app = create_app(settings_override=test_settings)
